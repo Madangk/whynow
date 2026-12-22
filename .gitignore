@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+# your data stays on your machine
+whynow.db
+*.db
+.whynow-cache/
+whynow-demo/
+out/
+.env
+.DS_Store

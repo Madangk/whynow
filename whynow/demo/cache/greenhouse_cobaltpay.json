@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "id": 1,
+   "title": "Head of Data Platform",
+   "absolute_url": "https://example.com/demo/cobaltpay/jobs/1",
+   "first_published": "2026-12-18T09:00:00Z",
+   "updated_at": "2026-12-18T09:00:00Z",
+   "location": {
+    "name": "Bengaluru"
+   },
+   "departments": [
+    {
+     "name": "Data"
+    }
+   ],
+   "content": "&lt;p&gt;Own the data platform roadmap as transaction volume grows 3x.&lt;/p&gt;"
+  },
+  {
+   "id": 2,
+   "title": "Data Engineer",
+   "absolute_url": "https://example.com/demo/cobaltpay/jobs/2",
+   "first_published": "2026-12-09T09:00:00Z",
+   "updated_at": "2026-12-09T09:00:00Z",
+   "location": {
+    "name": "Bengaluru"
+   },
+   "departments": [
+    {
+     "name": "Data"
+    }
+   ],
+   "content": "&lt;p&gt;Build real-time fraud features on Kafka and model them in Snowflake.&lt;/p&gt;"
+  },
+  {
+   "id": 3,
+   "title": "Backend Engineer, Payments",
+   "absolute_url": "https://example.com/demo/cobaltpay/jobs/3",
+   "first_published": "2026-12-14T09:00:00Z",
+   "updated_at": "2026-12-14T09:00:00Z",
+   "location": {
+    "name": "Bengaluru"
+   },
+   "departments": [
+    {
+     "name": "Engineering"
+    }
+   ],
+   "content": "&lt;p&gt;Payments APIs in Go.&lt;/p&gt;"
+  }
+ ]
+}

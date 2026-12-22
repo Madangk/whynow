@@ -1,0 +1,24 @@
+[
+ {
+  "id": "saffronledger-1",
+  "text": "Platform Engineer",
+  "hostedUrl": "https://example.com/demo/saffronledger/jobs/1",
+  "createdAt": 1796029200000,
+  "categories": {
+   "team": "Engineering",
+   "location": "Bengaluru"
+  },
+  "descriptionPlain": "Kubernetes and Postgres operations."
+ },
+ {
+  "id": "saffronledger-2",
+  "text": "Relationship Manager",
+  "hostedUrl": "https://example.com/demo/saffronledger/jobs/2",
+  "createdAt": 1796806800000,
+  "categories": {
+   "team": "Sales",
+   "location": "Chennai"
+  },
+  "descriptionPlain": "Manage SME lending clients."
+ }
+]

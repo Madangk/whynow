@@ -1,0 +1,8 @@
+account,type,claim,source_url,published_at,confidence,snippet
+Harbourline Logistics,blog.data_pain,Engineering blog post on cutting dashboard latency by moving tracking data off nightly batch jobs,https://example.com/demo/evidence/1,2026-12-01,confirmed,Post on the Harbourline engineering blog
+Harbourline Logistics,launch.product,"Launched a Shipment Tracking API for customers, which likely raises demand for fresh data",https://example.com/demo/evidence/2,2026-11-17,inferred,The launch is confirmed in the changelog; the demand is a reading of it
+Quarry Retail Group,launch.product,Launched same-day delivery in 12 cities,https://example.com/demo/evidence/3,2026-12-08,confirmed,Newsroom
+Fernvale Insurance,leadership.new_data_leader,Appointed a new Chief Data Officer,https://example.com/demo/evidence/4,2026-11-25,confirmed,Press release
+Pallas Health,funding.round,Raised a Series C round,https://example.com/demo/evidence/5,2026-12-03,confirmed,Press release
+Nimbus Grocers,launch.product,Launched online grocery delivery in two new countries,https://example.com/demo/evidence/6,2026-11-28,confirmed,Newsroom
+Pebble Pay,funding.round,Raised a Series A round,https://example.com/demo/evidence/7,2026-12-15,confirmed,Press release

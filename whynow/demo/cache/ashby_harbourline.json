@@ -1,0 +1,34 @@
+{
+ "jobs": [
+  {
+   "id": "harbourline-1",
+   "title": "Senior Data Engineer, Real-time Pipelines",
+   "jobUrl": "https://example.com/demo/harbourline/jobs/1",
+   "publishedAt": "2026-12-13T09:00:00Z",
+   "isListed": true,
+   "department": "Data",
+   "location": "Chicago",
+   "descriptionPlain": "Help us move shipment tracking off nightly batch jobs. You will build streaming pipelines on Kafka and orchestrate them with Airflow."
+  },
+  {
+   "id": "harbourline-2",
+   "title": "Account Executive, Mid-Market",
+   "jobUrl": "https://example.com/demo/harbourline/jobs/2",
+   "publishedAt": "2026-12-02T09:00:00Z",
+   "isListed": true,
+   "department": "Sales",
+   "location": "Remote, US",
+   "descriptionPlain": "Sell our freight platform to shippers."
+  },
+  {
+   "id": "harbourline-3",
+   "title": "Warehouse Operations Lead",
+   "jobUrl": "https://example.com/demo/harbourline/jobs/3",
+   "publishedAt": "2026-11-20T09:00:00Z",
+   "isListed": true,
+   "department": "Operations",
+   "location": "Memphis",
+   "descriptionPlain": "Run a 40-person warehouse shift."
+  }
+ ]
+}

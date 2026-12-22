@@ -1,0 +1,35 @@
+[
+ {
+  "id": "atlasremit-1",
+  "text": "Head of Analytics",
+  "hostedUrl": "https://example.com/demo/atlasremit/jobs/1",
+  "createdAt": 1796979600000,
+  "categories": {
+   "team": "Data",
+   "location": "Dubai"
+  },
+  "descriptionPlain": "Build the analytics function from scratch."
+ },
+ {
+  "id": "atlasremit-2",
+  "text": "Data Engineer",
+  "hostedUrl": "https://example.com/demo/atlasremit/jobs/2",
+  "createdAt": 1796374800000,
+  "categories": {
+   "team": "Data",
+   "location": "Dubai"
+  },
+  "descriptionPlain": "Pipelines in Airflow from our Postgres ledger."
+ },
+ {
+  "id": "atlasremit-3",
+  "text": "Compliance Officer",
+  "hostedUrl": "https://example.com/demo/atlasremit/jobs/3",
+  "createdAt": 1796202000000,
+  "categories": {
+   "team": "Legal",
+   "location": "Dubai"
+  },
+  "descriptionPlain": "AML and KYC operations."
+ }
+]

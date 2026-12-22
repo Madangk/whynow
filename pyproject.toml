@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whynow"
+version = "0.1.0"
+description = "Evidence-first account prioritisation for B2B tech sales: which accounts to work, and why now."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [{ name = "Madan Gopal Koushik" }]
+keywords = ["sales", "prospecting", "buying-signals", "account-based-selling", "gtm"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Madangk/whynow"
+
+[project.scripts]
+whynow = "whynow.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["whynow*"]
+
+[tool.setuptools.package-data]
+whynow = ["templates/*.toml", "demo/*.csv", "demo/*.toml", "demo/cache/*.json"]

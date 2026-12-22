@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "id": 1,
+   "title": "Staff Data Engineer, Streaming",
+   "absolute_url": "https://example.com/demo/monsoonmobility/jobs/1",
+   "first_published": "2026-12-19T09:00:00Z",
+   "updated_at": "2026-12-19T09:00:00Z",
+   "location": {
+    "name": "Bengaluru"
+   },
+   "departments": [
+    {
+     "name": "Data"
+    }
+   ],
+   "content": "&lt;p&gt;Scale ride events on Kafka and Flink.&lt;/p&gt;"
+  },
+  {
+   "id": 2,
+   "title": "ML Engineer, Pricing",
+   "absolute_url": "https://example.com/demo/monsoonmobility/jobs/2",
+   "first_published": "2026-12-08T09:00:00Z",
+   "updated_at": "2026-12-08T09:00:00Z",
+   "location": {
+    "name": "Bengaluru"
+   },
+   "departments": [
+    {
+     "name": "Data"
+    }
+   ],
+   "content": "&lt;p&gt;Dynamic pricing models.&lt;/p&gt;"
+  },
+  {
+   "id": 3,
+   "title": "City Launch Manager",
+   "absolute_url": "https://example.com/demo/monsoonmobility/jobs/3",
+   "first_published": "2026-12-01T09:00:00Z",
+   "updated_at": "2026-12-01T09:00:00Z",
+   "location": {
+    "name": "Hyderabad"
+   },
+   "departments": [
+    {
+     "name": "Operations"
+    }
+   ],
+   "content": "&lt;p&gt;Launch new cities.&lt;/p&gt;"
+  }
+ ]
+}

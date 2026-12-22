@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "id": 1,
+   "title": "Data Engineer, Player Telemetry",
+   "absolute_url": "https://example.com/demo/tessellategames/jobs/1",
+   "first_published": "2026-12-05T09:00:00Z",
+   "updated_at": "2026-12-05T09:00:00Z",
+   "location": {
+    "name": "Singapore"
+   },
+   "departments": [
+    {
+     "name": "Engineering"
+    }
+   ],
+   "content": "&lt;p&gt;Process gameplay events with Spark into ClickHouse.&lt;/p&gt;"
+  },
+  {
+   "id": 2,
+   "title": "ML Engineer, Matchmaking",
+   "absolute_url": "https://example.com/demo/tessellategames/jobs/2",
+   "first_published": "2026-12-15T09:00:00Z",
+   "updated_at": "2026-12-15T09:00:00Z",
+   "location": {
+    "name": "Singapore"
+   },
+   "departments": [
+    {
+     "name": "Engineering"
+    }
+   ],
+   "content": "&lt;p&gt;Improve matchmaking models.&lt;/p&gt;"
+  },
+  {
+   "id": 3,
+   "title": "Game Designer",
+   "absolute_url": "https://example.com/demo/tessellategames/jobs/3",
+   "first_published": "2026-12-01T09:00:00Z",
+   "updated_at": "2026-12-01T09:00:00Z",
+   "location": {
+    "name": "Singapore"
+   },
+   "departments": [
+    {
+     "name": "Studio"
+    }
+   ],
+   "content": "&lt;p&gt;Design live events.&lt;/p&gt;"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "jobs": [
+  {
+   "id": "quarryretail-1",
+   "title": "Analytics Engineer",
+   "jobUrl": "https://example.com/demo/quarryretail/jobs/1",
+   "publishedAt": "2026-12-10T09:00:00Z",
+   "isListed": true,
+   "department": "Data",
+   "location": "Mumbai",
+   "descriptionPlain": "Own dbt models for orders and inventory in BigQuery."
+  },
+  {
+   "id": "quarryretail-2",
+   "title": "Store Manager",
+   "jobUrl": "https://example.com/demo/quarryretail/jobs/2",
+   "publishedAt": "2026-12-05T09:00:00Z",
+   "isListed": true,
+   "department": "Retail",
+   "location": "Pune",
+   "descriptionPlain": "Run a flagship store."
+  }
+ ]
+}

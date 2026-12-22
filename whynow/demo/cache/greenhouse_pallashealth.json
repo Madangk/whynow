@@ -1,0 +1,36 @@
+{
+ "jobs": [
+  {
+   "id": 1,
+   "title": "Data Engineer",
+   "absolute_url": "https://example.com/demo/pallashealth/jobs/1",
+   "first_published": "2026-12-14T09:00:00Z",
+   "updated_at": "2026-12-14T09:00:00Z",
+   "location": {
+    "name": "Berlin"
+   },
+   "departments": [
+    {
+     "name": "Data"
+    }
+   ],
+   "content": "&lt;p&gt;Build clinical data pipelines into Snowflake.&lt;/p&gt;"
+  },
+  {
+   "id": 2,
+   "title": "Clinical Operations Manager",
+   "absolute_url": "https://example.com/demo/pallashealth/jobs/2",
+   "first_published": "2026-12-02T09:00:00Z",
+   "updated_at": "2026-12-02T09:00:00Z",
+   "location": {
+    "name": "Berlin"
+   },
+   "departments": [
+    {
+     "name": "Operations"
+    }
+   ],
+   "content": "&lt;p&gt;Run clinic operations.&lt;/p&gt;"
+  }
+ ]
+}

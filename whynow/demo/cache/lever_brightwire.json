@@ -1,0 +1,24 @@
+[
+ {
+  "id": "brightwire-1",
+  "text": "Director of Data Engineering",
+  "hostedUrl": "https://example.com/demo/brightwire/jobs/1",
+  "createdAt": 1791190800000,
+  "categories": {
+   "team": "Technology",
+   "location": "Riyadh"
+  },
+  "descriptionPlain": "Lead data engineering for network analytics."
+ },
+ {
+  "id": "brightwire-2",
+  "text": "Data Architect",
+  "hostedUrl": "https://example.com/demo/brightwire/jobs/2",
+  "createdAt": 1788080400000,
+  "categories": {
+   "team": "Technology",
+   "location": "Riyadh"
+  },
+  "descriptionPlain": "Design the network data lake."
+ }
+]

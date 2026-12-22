@@ -1,0 +1,14 @@
+{
+ "jobs": [
+  {
+   "id": "wrenfreight-1",
+   "title": "Software Engineer",
+   "jobUrl": "https://example.com/demo/wrenfreight/jobs/1",
+   "publishedAt": "2026-12-07T09:00:00Z",
+   "isListed": true,
+   "department": "Engineering",
+   "location": "Sydney",
+   "descriptionPlain": "Build our booking app."
+  }
+ ]
+}

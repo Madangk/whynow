@@ -1,0 +1,52 @@
+{
+ "jobs": [
+  {
+   "id": 1,
+   "title": "Data Engineering Manager",
+   "absolute_url": "https://example.com/demo/veritymutual/jobs/1",
+   "first_published": "2026-12-20T09:00:00Z",
+   "updated_at": "2026-12-20T09:00:00Z",
+   "location": {
+    "name": "Chicago"
+   },
+   "departments": [
+    {
+     "name": "Technology"
+    }
+   ],
+   "content": "&lt;p&gt;Lead a team of six data engineers through a warehouse modernisation.&lt;/p&gt;"
+  },
+  {
+   "id": 2,
+   "title": "Analytics Engineer",
+   "absolute_url": "https://example.com/demo/veritymutual/jobs/2",
+   "first_published": "2026-12-01T09:00:00Z",
+   "updated_at": "2026-12-01T09:00:00Z",
+   "location": {
+    "name": "Chicago"
+   },
+   "departments": [
+    {
+     "name": "Technology"
+    }
+   ],
+   "content": "&lt;p&gt;Model claims data in dbt on Redshift.&lt;/p&gt;"
+  },
+  {
+   "id": 3,
+   "title": "Claims Adjuster",
+   "absolute_url": "https://example.com/demo/veritymutual/jobs/3",
+   "first_published": "2026-11-28T09:00:00Z",
+   "updated_at": "2026-11-28T09:00:00Z",
+   "location": {
+    "name": "Dallas"
+   },
+   "departments": [
+    {
+     "name": "Operations"
+    }
+   ],
+   "content": "&lt;p&gt;Handle property claims.&lt;/p&gt;"
+  }
+ ]
+}

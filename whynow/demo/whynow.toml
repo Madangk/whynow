@@ -1,0 +1,125 @@
+# Demo config for a fictional seller.
+# whynow configuration
+#
+# This file describes who you sell to (fit) and which events make an account
+# worth contacting now (signals). Edit it to match your product; no code changes
+# are needed. Points and weights are starting values, not rules.
+
+[seller]
+name = "Lumen Data Cloud (fictional)"
+# One line on what you sell. Used for drafting in a later version.
+product = "One platform for streaming and analytics, so data teams run fewer pipelines"
+
+[scoring]
+# Priority = fit_weight x fit + timing_weight x timing (both 0-100).
+fit_weight = 0.6
+timing_weight = 0.4
+# Leave blank to score against today's date. Set a date (YYYY-MM-DD) to
+# reproduce a ranking exactly, as the demo does.
+as_of = "2026-12-22"
+
+[buckets]
+# Act now:        fit >= fit_min and timing >= timing_min
+# Watch:          fit >= fit_min, timing below timing_min
+# Opportunistic:  fit below fit_min, timing >= timing_min
+# Deprioritise:   both below
+fit_min = 70
+timing_min = 40
+
+# ---------------------------------------------------------------- fit (0-100)
+# Fit answers "should we ever sell to them?" The four parts add up to 100.
+
+[fit.industry]
+max_points = 30
+# Industry name (as written in your accounts file) = points. Not listed = 0.
+points = { "BFSI" = 30, "Fintech" = 30, "SaaS" = 28, "E-commerce" = 26, "Logistics" = 25, "Gaming" = 22, "Retail" = 22, "Telecom" = 20, "Healthcare" = 14, "Media" = 14, "Manufacturing" = 10, "Education" = 6, "Government" = 4 }
+
+[fit.size]
+max_points = 25
+# Employee count from which each band starts, and its points.
+bands = [
+  { min_employees = 0, points = 5 },
+  { min_employees = 50, points = 10 },
+  { min_employees = 200, points = 20 },
+  { min_employees = 1000, points = 25 },
+]
+
+[fit.tech]
+max_points = 25
+points_per_match = 10
+# Technologies that suggest a good fit. Matched against the "tech" column of
+# your accounts file and against the text of relevant job posts.
+fit = ["kafka", "spark", "airflow", "snowflake", "databricks", "bigquery", "redshift", "postgres", "dbt", "clickhouse", "flink"]
+
+[fit.region]
+max_points = 20
+points = { "India" = 20, "Southeast Asia" = 18, "Middle East" = 15, "Europe" = 14, "North America" = 13, "ANZ" = 12 }
+
+# ------------------------------------------------------------- signals (timing)
+# Each signal type has a weight (its value on the day it happens) and a
+# half-life (days until it is worth half). Evidence older than max_age_days is
+# ignored. Timing = the strongest item of each type, added up, capped at 100.
+#
+# Types with keywords are matched against job titles. A title is given the
+# first matching type in this list, so put the most specific types first.
+# Types without keywords are for evidence you add yourself (evidence.csv).
+
+[[signals]]
+type = "hiring.data_leadership"
+label = "Hiring a data leader"
+weight = 40
+half_life_days = 45
+max_age_days = 120
+keywords = ["head of data", "director of data", "vp data", "vp of data", "chief data officer", "data engineering manager", "head of analytics", "head of data platform", "director of analytics"]
+
+[[signals]]
+type = "hiring.data_engineering"
+label = "Hiring data engineers"
+weight = 30
+half_life_days = 30
+max_age_days = 90
+keywords = ["data engineer", "analytics engineer", "data platform", "data infrastructure", "data architect", "etl", "dbt", "spark", "kafka", "streaming"]
+
+[[signals]]
+type = "hiring.ml_ai"
+label = "Building AI or ML"
+weight = 20
+half_life_days = 30
+max_age_days = 90
+keywords = ["machine learning", "ml engineer", "ai engineer", "mlops", "llm", "applied scientist"]
+
+[[signals]]
+type = "hiring.platform"
+label = "Scaling platform or cloud"
+weight = 15
+half_life_days = 30
+max_age_days = 90
+keywords = ["platform engineer", "site reliability", "sre", "devops", "infrastructure engineer", "cloud engineer"]
+
+[[signals]]
+type = "leadership.new_data_leader"
+label = "New data or engineering leader"
+weight = 35
+half_life_days = 60
+max_age_days = 180
+
+[[signals]]
+type = "launch.product"
+label = "Product launch that adds data load"
+weight = 25
+half_life_days = 45
+max_age_days = 120
+
+[[signals]]
+type = "blog.data_pain"
+label = "Engineering blog on a data problem"
+weight = 20
+half_life_days = 60
+max_age_days = 180
+
+[[signals]]
+type = "funding.round"
+label = "Raised funding"
+weight = 25
+half_life_days = 60
+max_age_days = 180

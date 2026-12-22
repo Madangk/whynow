@@ -1,0 +1,24 @@
+[
+ {
+  "id": "glasshouse-1",
+  "text": "Senior Analytics Engineer",
+  "hostedUrl": "https://example.com/demo/glasshouse/jobs/1",
+  "createdAt": 1797498000000,
+  "categories": {
+   "team": "Data",
+   "location": "London"
+  },
+  "descriptionPlain": "Own our dbt project."
+ },
+ {
+  "id": "glasshouse-2",
+  "text": "Platform Engineer",
+  "hostedUrl": "https://example.com/demo/glasshouse/jobs/2",
+  "createdAt": 1797066000000,
+  "categories": {
+   "team": "Engineering",
+   "location": "London"
+  },
+  "descriptionPlain": "Run our cloud infrastructure."
+ }
+]

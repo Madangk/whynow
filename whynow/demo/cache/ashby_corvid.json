@@ -1,0 +1,24 @@
+{
+ "jobs": [
+  {
+   "id": "corvid-1",
+   "title": "Detection Engineer",
+   "jobUrl": "https://example.com/demo/corvid/jobs/1",
+   "publishedAt": "2026-12-08T09:00:00Z",
+   "isListed": true,
+   "department": "Security",
+   "location": "Remote, US",
+   "descriptionPlain": "Write detections for our threat platform."
+  },
+  {
+   "id": "corvid-2",
+   "title": "Product Designer",
+   "jobUrl": "https://example.com/demo/corvid/jobs/2",
+   "publishedAt": "2026-12-03T09:00:00Z",
+   "isListed": true,
+   "department": "Design",
+   "location": "Austin",
+   "descriptionPlain": "Design the analyst console."
+  }
+ ]
+}

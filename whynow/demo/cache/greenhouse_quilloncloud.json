@@ -1,0 +1,68 @@
+{
+ "jobs": [
+  {
+   "id": 1,
+   "title": "VP Data",
+   "absolute_url": "https://example.com/demo/quilloncloud/jobs/1",
+   "first_published": "2026-12-21T09:00:00Z",
+   "updated_at": "2026-12-21T09:00:00Z",
+   "location": {
+    "name": "Remote, US"
+   },
+   "departments": [
+    {
+     "name": "Data"
+    }
+   ],
+   "content": "&lt;p&gt;Lead data platform, analytics and data science. Our stack: Databricks, dbt, Kafka.&lt;/p&gt;"
+  },
+  {
+   "id": 2,
+   "title": "Data Platform Engineer",
+   "absolute_url": "https://example.com/demo/quilloncloud/jobs/2",
+   "first_published": "2026-12-16T09:00:00Z",
+   "updated_at": "2026-12-16T09:00:00Z",
+   "location": {
+    "name": "Seattle"
+   },
+   "departments": [
+    {
+     "name": "Engineering"
+    }
+   ],
+   "content": "&lt;p&gt;Build streaming ingestion with Kafka and batch models in dbt on Databricks.&lt;/p&gt;"
+  },
+  {
+   "id": 3,
+   "title": "Site Reliability Engineer",
+   "absolute_url": "https://example.com/demo/quilloncloud/jobs/3",
+   "first_published": "2026-12-10T09:00:00Z",
+   "updated_at": "2026-12-10T09:00:00Z",
+   "location": {
+    "name": "Remote, US"
+   },
+   "departments": [
+    {
+     "name": "Engineering"
+    }
+   ],
+   "content": "&lt;p&gt;Own uptime for customer-facing services.&lt;/p&gt;"
+  },
+  {
+   "id": 4,
+   "title": "Enterprise Account Executive",
+   "absolute_url": "https://example.com/demo/quilloncloud/jobs/4",
+   "first_published": "2026-12-12T09:00:00Z",
+   "updated_at": "2026-12-12T09:00:00Z",
+   "location": {
+    "name": "New York"
+   },
+   "departments": [
+    {
+     "name": "Sales"
+    }
+   ],
+   "content": "&lt;p&gt;Sell to large accounts.&lt;/p&gt;"
+  }
+ ]
+}

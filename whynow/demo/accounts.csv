@@ -1,0 +1,26 @@
+name,domain,industry,employees,region,tech,careers_url
+Quillon Cloud,quillon.example,SaaS,1600,North America,databricks;dbt,https://boards.greenhouse.io/quilloncloud
+Cobalt Pay,cobaltpay.example,Fintech,1400,India,snowflake,https://boards.greenhouse.io/cobaltpay
+Verity Mutual,veritymutual.example,BFSI,3400,North America,redshift,https://boards.greenhouse.io/veritymutual
+Atlas Remit,atlasremit.example,Fintech,220,Middle East,postgres,https://jobs.lever.co/atlasremit
+Harbourline Logistics,harbourline.example,Logistics,600,North America,,https://jobs.ashbyhq.com/harbourline
+Quarry Retail Group,quarryretail.example,E-commerce,5200,India,bigquery,https://jobs.ashbyhq.com/quarryretail
+Tessellate Games,tessellate.example,Gaming,450,Southeast Asia,,https://boards.greenhouse.io/tessellategames
+Fernvale Insurance,fernvale.example,BFSI,2300,Southeast Asia,postgres,
+Saffron Ledger,saffronledger.example,BFSI,900,India,,https://jobs.lever.co/saffronledger
+Brightwire Telecom,brightwire.example,Telecom,8000,Middle East,spark;kafka,https://jobs.lever.co/brightwire
+Sable Systems,sable.example,SaaS,700,India,postgres;kafka,
+Corvid Security,corvid.example,SaaS,300,North America,clickhouse,https://jobs.ashbyhq.com/corvid
+Ember Games,embergames.example,Gaming,1100,Southeast Asia,bigquery,https://jobs.ashbyhq.com/embergames
+Lumina Learning,lumina.example,Education,350,North America,postgres,https://jobs.lever.co/luminalearning
+Pallas Health,pallashealth.example,Healthcare,1200,Europe,snowflake,https://boards.greenhouse.io/pallashealth
+Monsoon Mobility,monsoon.example,Mobility,2500,India,kafka,https://boards.greenhouse.io/monsoonmobility
+Glasshouse Analytics,glasshouse.example,SaaS,120,Europe,dbt,https://jobs.lever.co/glasshouse
+Redline Motors,redline.example,Manufacturing,9000,Europe,spark,https://boards.greenhouse.io/redlinemotors
+Nimbus Grocers,nimbusgrocers.example,Retail,1800,Southeast Asia,,
+Pebble Pay,pebblepay.example,Fintech,40,India,,
+Wren Freight,wrenfreight.example,Logistics,80,ANZ,,https://jobs.ashbyhq.com/wrenfreight
+Orchard Media,orchardmedia.example,Media,150,Europe,,
+Tidal Energy Co,tidalenergy.example,Energy,4000,Europe,,
+Juniper Clinics,juniperclinics.example,Healthcare,60,India,,
+Coral Bay Hotels,coralbay.example,Hospitality,3000,Southeast Asia,,

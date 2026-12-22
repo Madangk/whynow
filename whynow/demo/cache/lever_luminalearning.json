@@ -1,0 +1,24 @@
+[
+ {
+  "id": "luminalearning-1",
+  "text": "Head of Data",
+  "hostedUrl": "https://example.com/demo/luminalearning/jobs/1",
+  "createdAt": 1797411600000,
+  "categories": {
+   "team": "Data",
+   "location": "Toronto"
+  },
+  "descriptionPlain": "Start the data team."
+ },
+ {
+  "id": "luminalearning-2",
+  "text": "ML Engineer",
+  "hostedUrl": "https://example.com/demo/luminalearning/jobs/2",
+  "createdAt": 1796979600000,
+  "categories": {
+   "team": "Data",
+   "location": "Toronto"
+  },
+  "descriptionPlain": "Build recommendations for learners."
+ }
+]
