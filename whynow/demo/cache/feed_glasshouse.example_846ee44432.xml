@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>glasshouse blog</title>
+<entry><title>Migrating our warehouse to streaming: lessons so far</title><link rel="alternate" href="https://example.com/demo/glasshouse/posts/1"/><id>https://example.com/demo/glasshouse/posts/1</id><published>2026-12-15T08:00:00Z</published><summary>What broke when we moved our dbt models closer to real time.</summary></entry>
+<entry><title>Five dashboards we deleted this year</title><link rel="alternate" href="https://example.com/demo/glasshouse/posts/2"/><id>https://example.com/demo/glasshouse/posts/2</id><published>2026-11-02T08:00:00Z</published><summary>Less is more.</summary></entry>
+</feed>

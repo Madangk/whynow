@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>whynow: which accounts to work this week, and why now</title>
+<meta name="description" content="Open-source account prioritisation for B2B tech sales. Ranks target accounts by ICP fit and timing, with dated public evidence behind every score.">
+<meta property="og:title" content="whynow: which accounts to work this week, and why now">
+<meta property="og:description" content="Open-source account prioritisation for B2B tech sales. Every score links to dated public evidence.">
+<meta property="og:image" content="https://madangk.github.io/whynow/report.png">
+<meta property="og:url" content="https://madangk.github.io/whynow/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230f6b4f'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#14213d;--muted:#5b6478;--rule:#dcdfe5;--green:#0f6b4f;--soft:#f4f6f8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:1040px;margin:0 auto;padding:56px 24px 72px}
+a{color:var(--green)}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:start}
+h1{font-size:44px;line-height:1.08;letter-spacing:-.01em;margin:0 0 18px}
+.lead{font-size:18px;color:#323b52;margin:0 0 26px;max-width:34em}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.btn{display:inline-block;padding:11px 18px;border-radius:4px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.secondary{color:var(--ink)}
+.small{font-size:14px;color:var(--muted)}
+/* the evidence card: the one thing this page is about */
+.card{border:1px solid var(--rule);border-top:3px solid var(--ink);padding:20px 22px 18px;background:#fff}
+.card .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card h2{font-size:19px;margin:0}
+.chip{font-size:12.5px;font-weight:600;background:var(--green);color:#fff;padding:2px 9px;border-radius:3px}
+.card .sub{color:var(--muted);font-size:14px;margin:2px 0 14px}
+.math{font-variant-numeric:tabular-nums;font-size:15px;margin:0 0 14px;padding:10px 12px;background:var(--soft)}
+.math b{font-size:22px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:8px 0;border-top:1px solid var(--rule);vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;padding-left:12px;white-space:nowrap}
+td small{display:block;color:var(--muted)}
+.cap{font-size:13px;color:var(--muted);margin:10px 0 0}
+section{margin-top:64px}
+h3{font-size:22px;margin:0 0 14px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid var(--ink);padding-top:18px}
+.rules h4{font-size:16px;margin:0 0 6px}
+.rules p{margin:0;color:#323b52;font-size:15px}
+pre{background:var(--ink);color:#e9edf5;padding:16px 18px;border-radius:4px;overflow-x:auto;font-size:14px;line-height:1.6;margin:0}
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.try p{margin:0 0 12px}
+.road{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}
+.road li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.road b{font-variant-numeric:tabular-nums}
+.done{color:var(--green)}
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+@media (max-width:820px){
+  main{padding:36px 18px 56px}
+  h1{font-size:33px}
+  .top,.try{grid-template-columns:minmax(0,1fr);gap:32px}
+  .rules{grid-template-columns:minmax(0,1fr);gap:18px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1>Which accounts should you work this week, and why now?</h1>
+      <p class="lead">whynow ranks your target accounts by how well they fit your ICP and whether something is happening there right now. Every point in every score links to a dated public source you can open. Open source, runs on your laptop, no API keys.</p>
+      <div class="actions">
+        <a class="btn primary" href="demo/">Open the live demo</a>
+        <a class="btn secondary" href="https://github.com/Madangk/whynow">Star it on GitHub</a>
+      </div>
+      <p class="small">The demo uses 25 fictional companies. Nothing on it is real.</p>
+    </div>
+
+    <div class="card" aria-label="Example account from the demo">
+      <div class="head"><h2>Harbourline Logistics</h2><span class="chip">Act now</span></div>
+      <p class="sub">Fictional demo account · logistics · 600 employees</p>
+      <p class="math"><b>69</b> priority = 0.6 × fit 78 + 0.4 × timing 55</p>
+      <table>
+        <tr><td>Hiring: Senior Data Engineer, Real-time Pipelines<small>Job board · 9 days ago · weight 30, half-life 30 days</small></td><td class="n">24.4</td></tr>
+        <tr><td>Blog post: How we cut dashboard latency by moving tracking data off nightly batch jobs<small>Company blog · 21 days ago</small></td><td class="n">15.7</td></tr>
+        <tr><td>Changelog: Introducing the Shipment Tracking API<small>Changelog · 35 days ago</small></td><td class="n">14.6</td></tr>
+      </table>
+      <p class="cap">Signals fade with age: points = weight × 0.5<sup>age ÷ half-life</sup>.</p>
+    </div>
+  </div>
+
+  <section>
+    <h3>Built on three rules</h3>
+    <div class="rules">
+      <div><h4>No source, no points</h4><p>Every signal carries its link and date. If you can't open it and check it, it doesn't count.</p></div>
+      <div><h4>Your ICP is a config file</h4><p>Industries, sizes, regions, technologies and signal weights are plain settings. Change them without touching code.</p></div>
+      <div><h4>You stay in control</h4><p>whynow never contacts anyone. It tells you where to look and why. You decide what to do.</p></div>
+    </div>
+  </section>
+
+  <section class="try">
+    <div>
+      <h3>Try it in two minutes</h3>
+      <p>You need Python 3.11 or newer. Nothing else to install.</p>
+      <p>Or open it in <a href="https://codespaces.new/Madangk/whynow?quickstart=1">GitHub Codespaces</a> and the demo runs in your browser.</p>
+      <p>Then import your own accounts: most CRM exports work as they are, and a careers page link is enough to start collecting hiring signals.</p>
+    </div>
+    <pre><code>git clone https://github.com/Madangk/whynow
+cd whynow
+python -m whynow demo
+
+# your own accounts
+python -m whynow init
+python -m whynow import accounts.csv
+python -m whynow collect
+python -m whynow rank --out out/</code></pre>
+  </section>
+
+  <section>
+    <h3>Where it's going</h3>
+    <ul class="road">
+      <li><b class="done">v0.1</b><span>Account import, job-board hiring signals, evidence you add yourself, fit and timing scores, ranked list with evidence.</span></li>
+      <li><b class="done">v0.2</b><span>Company blog and changelog feeds as signals.</span></li>
+      <li><b>Next</b><span>GitHub activity, then a local page to review accounts.</span></li>
+      <li><b>Later</b><span>Outreach drafts where every factual sentence cites its evidence, and message experiments with honest small-sample statistics.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    Built in public by <a href="https://www.linkedin.com/in/madankoushik/">Madan Gopal Koushik</a>, an enterprise AE, with AI coding tools. Apache-2.0. <a href="https://github.com/Madangk/whynow/issues/new/choose">Suggest a signal</a>.
+  </footer>
+</main>
+</body>
+</html>

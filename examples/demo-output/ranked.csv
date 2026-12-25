@@ -1,24 +1,24 @@
 rank,account,domain,bucket,priority,fit,timing,top_signal,top_evidence,evidence_url,evidence_age_days,signals_counted,next_step
-1,Quillon Cloud,quillon.example,Act now,85,91,77,Hiring a data leader,Hiring: VP Data,https://example.com/demo/quilloncloud/jobs/1,1,3,Reach out this week
+1,Quillon Cloud,quillon.example,Act now,93,91,96,Hiring a data leader,Hiring: VP Data,https://example.com/demo/quilloncloud/jobs/1,1,4,Reach out this week
 2,Cobalt Pay,cobaltpay.example,Act now,81,95,60,Hiring a data leader,Hiring: Head of Data Platform,https://example.com/demo/cobaltpay/jobs/1,4,2,Reach out this week
 3,Verity Mutual,veritymutual.example,Act now,76,88,57,Hiring a data leader,Hiring: Data Engineering Manager,https://example.com/demo/veritymutual/jobs/1,2,2,Reach out this week
 4,Atlas Remit,atlasremit.example,Act now,72,85,54,Hiring a data leader,Hiring: Head of Analytics,https://example.com/demo/atlasremit/jobs/1,11,2,Reach out this week
 5,Quarry Retail Group,quarryretail.example,Act now,72,91,43,Hiring data engineers,Hiring: Analytics Engineer,https://example.com/demo/quarryretail/jobs/1,12,2,Reach out this week
 6,Harbourline Logistics,harbourline.example,Act now,69,78,55,Hiring data engineers,"Hiring: Senior Data Engineer, Real-time Pipelines",https://example.com/demo/harbourline/jobs/1,9,3,Reach out this week
-7,Tessellate Games,tessellate.example,Watch,63,80,37,Hiring data engineers,"Hiring: Data Engineer, Player Telemetry",https://example.com/demo/tessellategames/jobs/1,17,2,"Good fit, no trigger yet: wait for one"
-8,Fernvale Insurance,fernvale.example,Watch,60,83,26,New data or engineering leader,Appointed a new Chief Data Officer,https://example.com/demo/evidence/4,27,1,"Good fit, no trigger yet: wait for one"
-9,Brightwire Telecom,brightwire.example,Watch,53,80,12,Hiring a data leader,Hiring: Director of Data Engineering,https://example.com/demo/brightwire/jobs/1,78,1,"Good fit, no trigger yet: wait for one"
-10,Sable Systems,sable.example,Watch,53,88,0,,,,,0,"Good fit, no trigger yet: wait for one"
+7,Sable Systems,sable.example,Watch,65,88,30,New data or engineering leader,Blog post: Sable Systems appoints a new VP of Engineering,https://example.com/demo/sable/posts/1,12,1,"Good fit, no trigger yet: wait for one"
+8,Tessellate Games,tessellate.example,Watch,63,80,37,Hiring data engineers,"Hiring: Data Engineer, Player Telemetry",https://example.com/demo/tessellategames/jobs/1,17,2,"Good fit, no trigger yet: wait for one"
+9,Fernvale Insurance,fernvale.example,Watch,60,83,26,New data or engineering leader,Appointed a new Chief Data Officer,https://example.com/demo/evidence/2,27,1,"Good fit, no trigger yet: wait for one"
+10,Brightwire Telecom,brightwire.example,Watch,53,80,12,Hiring a data leader,Hiring: Director of Data Engineering,https://example.com/demo/brightwire/jobs/1,78,1,"Good fit, no trigger yet: wait for one"
 11,Saffron Ledger,saffronledger.example,Watch,52,80,9,Scaling platform or cloud,Hiring: Platform Engineer,https://example.com/demo/saffronledger/jobs/1,22,1,"Good fit, no trigger yet: wait for one"
 12,Ember Games,embergames.example,Watch,45,75,0,,,,,0,"Good fit, no trigger yet: wait for one"
 13,Corvid Security,corvid.example,Watch,43,71,0,,,,,0,"Good fit, no trigger yet: wait for one"
-14,Monsoon Mobility,monsoon.example,Opportunistic,56,65,42,Hiring data engineers,"Hiring: Staff Data Engineer, Streaming",https://example.com/demo/monsoonmobility/jobs/1,3,2,"Something is happening, but the fit is weaker"
-15,Pallas Health,pallashealth.example,Opportunistic,56,63,45,Hiring data engineers,Hiring: Data Engineer,https://example.com/demo/pallashealth/jobs/1,8,2,"Something is happening, but the fit is weaker"
-16,Lumina Learning,lumina.example,Opportunistic,50,49,52,Hiring a data leader,Hiring: Head of Data,https://example.com/demo/luminalearning/jobs/1,6,2,"Something is happening, but the fit is weaker"
-17,Redline Motors,redline.example,Deprioritise,56,69,37,Hiring data engineers,"Hiring: Data Architect, Connected Vehicles",https://example.com/demo/redlinemotors/jobs/1,16,2,Leave alone for now
-18,Glasshouse Analytics,glasshouse.example,Deprioritise,53,62,39,Hiring data engineers,Hiring: Senior Analytics Engineer,https://example.com/demo/glasshouse/jobs/1,5,2,Leave alone for now
-19,Nimbus Grocers,nimbusgrocers.example,Deprioritise,46,65,17,Product launch that adds data load,Launched online grocery delivery in two new countries,https://example.com/demo/evidence/6,24,1,Leave alone for now
-20,Pebble Pay,pebblepay.example,Deprioritise,42,55,23,Raised funding,Raised a Series A round,https://example.com/demo/evidence/7,7,1,Leave alone for now
+14,Glasshouse Analytics,glasshouse.example,Opportunistic,60,62,57,Hiring data engineers,Hiring: Senior Analytics Engineer,https://example.com/demo/glasshouse/jobs/1,5,3,"Something is happening, but the fit is weaker"
+15,Monsoon Mobility,monsoon.example,Opportunistic,56,65,42,Hiring data engineers,"Hiring: Staff Data Engineer, Streaming",https://example.com/demo/monsoonmobility/jobs/1,3,2,"Something is happening, but the fit is weaker"
+16,Pallas Health,pallashealth.example,Opportunistic,56,63,45,Hiring data engineers,Hiring: Data Engineer,https://example.com/demo/pallashealth/jobs/1,8,2,"Something is happening, but the fit is weaker"
+17,Lumina Learning,lumina.example,Opportunistic,50,49,52,Hiring a data leader,Hiring: Head of Data,https://example.com/demo/luminalearning/jobs/1,6,2,"Something is happening, but the fit is weaker"
+18,Redline Motors,redline.example,Deprioritise,56,69,37,Hiring data engineers,"Hiring: Data Architect, Connected Vehicles",https://example.com/demo/redlinemotors/jobs/1,16,2,Leave alone for now
+19,Nimbus Grocers,nimbusgrocers.example,Deprioritise,46,65,17,Product launch that adds data load,"Launched online grocery delivery in two new countries, which likely means more order data to handle",https://example.com/demo/evidence/4,24,1,Leave alone for now
+20,Pebble Pay,pebblepay.example,Deprioritise,42,55,23,Raised funding,Raised a Series A round,https://example.com/demo/evidence/5,7,1,Leave alone for now
 21,Wren Freight,wrenfreight.example,Deprioritise,28,47,0,,,,,0,Leave alone for now
 22,Juniper Clinics,juniperclinics.example,Deprioritise,26,44,0,,,,,0,Leave alone for now
 23,Coral Bay Hotels,coralbay.example,Deprioritise,26,43,0,,,,,0,Leave alone for now

@@ -4,10 +4,13 @@ Run from the repo root:  python scripts/make_demo.py
 """
 import csv
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from whynow.sources.feeds import cache_path as feed_cache_path  # noqa: E402
 DEMO = ROOT / "whynow" / "demo"
 AS_OF = "2026-12-22"
 
@@ -121,18 +124,50 @@ JOBS = {
     ],
 }
 
+# Blog and changelog feeds: token -> (field, format, [(title, date, summary)])
+FEEDS = {
+    "harbourline": [
+        ("blog_rss", "atom", [
+            ("How we cut dashboard latency by moving tracking data off nightly batch jobs", "2026-12-01",
+             "Our shipment dashboards lagged by hours. Here is how we started moving to streaming with Kafka."),
+            ("Meet the team: our Memphis warehouse", "2026-11-10", "A day on the floor with our operations crew."),
+        ]),
+        ("changelog_rss", "rss", [
+            ("Bug fixes and performance improvements", "2026-12-10", "Smaller fixes across the app."),
+            ("Introducing the Shipment Tracking API", "2026-11-17", "Customers can now pull live shipment status into their own systems."),
+        ]),
+    ],
+    "quillon": [
+        ("changelog_rss", "rss", [
+            ("Announcing our Series D", "2026-11-30", "New funding to expand in Europe and Asia."),
+        ]),
+    ],
+    "glasshouse": [
+        ("blog_rss", "atom", [
+            ("Migrating our warehouse to streaming: lessons so far", "2026-12-15", "What broke when we moved our dbt models closer to real time."),
+            ("Five dashboards we deleted this year", "2026-11-02", "Less is more."),
+        ]),
+    ],
+    "sable": [
+        ("blog_rss", "rss", [
+            ("Sable Systems appoints a new VP of Engineering", "2026-12-10", "A new leader for our platform and data teams."),
+        ]),
+    ],
+    "orchardmedia": [
+        ("blog_rss", "rss", [
+            ("Our favourite reads of 2026", "2026-12-18", "The team's picks."),
+        ]),
+    ],
+}
+
 # account, type, claim, published, confidence, snippet
 EVIDENCE = [
-    ("Harbourline Logistics", "blog.data_pain",
-     "Engineering blog post on cutting dashboard latency by moving tracking data off nightly batch jobs",
-     "2026-12-01", "confirmed", "Post on the Harbourline engineering blog"),
-    ("Harbourline Logistics", "launch.product",
-     "Launched a Shipment Tracking API for customers, which likely raises demand for fresh data",
-     "2026-11-17", "inferred", "The launch is confirmed in the changelog; the demand is a reading of it"),
     ("Quarry Retail Group", "launch.product", "Launched same-day delivery in 12 cities", "2026-12-08", "confirmed", "Newsroom"),
     ("Fernvale Insurance", "leadership.new_data_leader", "Appointed a new Chief Data Officer", "2026-11-25", "confirmed", "Press release"),
     ("Pallas Health", "funding.round", "Raised a Series C round", "2026-12-03", "confirmed", "Press release"),
-    ("Nimbus Grocers", "launch.product", "Launched online grocery delivery in two new countries", "2026-11-28", "confirmed", "Newsroom"),
+    ("Nimbus Grocers", "launch.product",
+     "Launched online grocery delivery in two new countries, which likely means more order data to handle",
+     "2026-11-28", "inferred", "The launch is in the newsroom; the extra data is a reading of it"),
     ("Pebble Pay", "funding.round", "Raised a Series A round", "2026-12-15", "confirmed", "Press release"),
 ]
 
@@ -159,17 +194,42 @@ def board_json(board: str, token: str, jobs):
     return {"jobs": out} if board in ("greenhouse", "ashby") else out
 
 
+def feed_xml(fmt: str, site: str, posts) -> str:
+    from xml.sax.saxutils import escape
+    if fmt == "atom":
+        entries = "".join(
+            f"<entry><title>{escape(t)}</title><link rel=\"alternate\" href=\"https://example.com/demo/{site}/posts/{i}\"/>"
+            f"<id>https://example.com/demo/{site}/posts/{i}</id><published>{d}T08:00:00Z</published>"
+            f"<summary>{escape(s)}</summary></entry>\n" for i, (t, d, s) in enumerate(posts, start=1))
+        return (f'<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">'
+                f"<title>{site} blog</title>\n{entries}</feed>\n")
+    from email.utils import format_datetime
+    items = "".join(
+        f"<item><title>{escape(t)}</title><link>https://example.com/demo/{site}/posts/{i}</link>"
+        f"<pubDate>{format_datetime(datetime.fromisoformat(d + 'T08:00:00+00:00'))}</pubDate>"
+        f"<description>{escape(s)}</description></item>\n" for i, (t, d, s) in enumerate(posts, start=1))
+    return f'<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel><title>{site}</title>\n{items}</channel></rss>\n'
+
+
+def feed_url(domain: str, field: str) -> str:
+    return f"https://{domain}/{'blog/feed.xml' if field == 'blog_rss' else 'changelog/rss.xml'}"
+
+
 def main():
     (DEMO / "cache").mkdir(parents=True, exist_ok=True)
-    for old in (DEMO / "cache").glob("*.json"):
+    for old in list((DEMO / "cache").glob("*.json")) + list((DEMO / "cache").glob("*.xml")):
         old.unlink()
     with (DEMO / "accounts.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["name", "domain", "industry", "employees", "region", "tech", "careers_url"])
+        w.writerow(["name", "domain", "industry", "employees", "region", "tech", "careers_url", "blog_rss", "changelog_rss"])
         for name, domain, ind, emp, region, tech, board, token in ACCOUNTS:
             careers = {"greenhouse": f"https://boards.greenhouse.io/{token}", "lever": f"https://jobs.lever.co/{token}",
                        "ashby": f"https://jobs.ashbyhq.com/{token}"}.get(board, "")
-            w.writerow([name, domain, ind, emp, region, tech, careers])
+            key = domain.split(".")[0]
+            feeds = {field: feed_url(domain, field) for field, _, _ in FEEDS.get(key, [])}
+            for field, fmt, posts in FEEDS.get(key, []):
+                feed_cache_path(DEMO / "cache", feeds[field]).write_text(feed_xml(fmt, key, posts), encoding="utf-8")
+            w.writerow([name, domain, ind, emp, region, tech, careers, feeds.get("blog_rss", ""), feeds.get("changelog_rss", "")])
             if board:
                 path = DEMO / "cache" / f"{board}_{token}.json"
                 path.write_text(json.dumps(board_json(board, token, JOBS[token]), indent=1) + "\n", encoding="utf-8")
@@ -185,7 +245,8 @@ def main():
                       'product = "One platform for streaming and analytics, so data teams run fewer pipelines"')
     cfg = cfg.replace('as_of = ""', f'as_of = "{AS_OF}"')
     (DEMO / "whynow.toml").write_text("# Demo config for a fictional seller.\n" + cfg, encoding="utf-8")
-    print(f"Wrote {len(ACCOUNTS)} accounts, {sum(1 for a in ACCOUNTS if a[6])} job boards, {len(EVIDENCE)} evidence rows to {DEMO}")
+    print(f"Wrote {len(ACCOUNTS)} accounts, {sum(1 for a in ACCOUNTS if a[6])} job boards, "
+          f"{sum(len(v) for v in FEEDS.values())} feeds, {len(EVIDENCE)} evidence rows to {DEMO}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+{
+  "name": "whynow",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -e . && whynow demo --top 10",
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md", "whynow-demo/ranked.md"] }
+  }
+}

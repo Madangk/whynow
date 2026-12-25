@@ -59,9 +59,10 @@ points = { "India" = 20, "Southeast Asia" = 18, "Middle East" = 15, "Europe" = 1
 # half-life (days until it is worth half). Evidence older than max_age_days is
 # ignored. Timing = the strongest item of each type, added up, capped at 100.
 #
-# Types with keywords are matched against job titles. A title is given the
-# first matching type in this list, so put the most specific types first.
-# Types without keywords are for evidence you add yourself (evidence.csv).
+# keywords are matched against job titles; feed_keywords against the titles of
+# blog, changelog and newsroom posts. An item gets the first matching type in
+# this list, so put the most specific types first. Any type can also be used for
+# evidence you add yourself (evidence.csv).
 
 [[signals]]
 type = "hiring.data_leadership"
@@ -101,20 +102,7 @@ label = "New data or engineering leader"
 weight = 35
 half_life_days = 60
 max_age_days = 180
-
-[[signals]]
-type = "launch.product"
-label = "Product launch that adds data load"
-weight = 25
-half_life_days = 45
-max_age_days = 120
-
-[[signals]]
-type = "blog.data_pain"
-label = "Engineering blog on a data problem"
-weight = 20
-half_life_days = 60
-max_age_days = 180
+feed_keywords = ["appointed", "appoints", "joins as", "welcomes", "new chief", "names new", "new vp", "new head of"]
 
 [[signals]]
 type = "funding.round"
@@ -122,3 +110,20 @@ label = "Raised funding"
 weight = 25
 half_life_days = 60
 max_age_days = 180
+feed_keywords = ["raises", "raised", "series a", "series b", "series c", "series d", "series e", "funding round", "investment led by"]
+
+[[signals]]
+type = "launch.product"
+label = "Product launch that adds data load"
+weight = 25
+half_life_days = 45
+max_age_days = 120
+feed_keywords = ["introducing", "launch", "launches", "launched", "now available", "general availability", "announcing", "new api"]
+
+[[signals]]
+type = "blog.data_pain"
+label = "Engineering blog on a data problem"
+weight = 20
+half_life_days = 60
+max_age_days = 180
+feed_keywords = ["latency", "migration", "migrating", "real-time", "batch", "pipeline", "pipelines", "data platform", "streaming", "warehouse", "scaling"]

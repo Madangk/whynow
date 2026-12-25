@@ -1,0 +1,21 @@
+name: Suggest a signal
+description: A public event that tells you an account is ready to talk
+labels: ["signal idea"]
+body:
+  - type: textarea
+    id: signal
+    attributes:
+      label: What's the signal?
+      description: For example "a company posts its first Head of Data role" or "a security incident is disclosed".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it mean "reach out now"?
+      description: What usually happens next at that company, and what do you sell into it?
+  - type: input
+    id: source
+    attributes:
+      label: Where can it be seen publicly?
+      description: A feed, an API, a public page. Only sources that allow automated reading.

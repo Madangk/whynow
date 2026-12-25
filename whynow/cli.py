@@ -2,7 +2,7 @@
 
   whynow init                    create whynow.toml and starter CSVs in this folder
   whynow import accounts.csv     load your target accounts
-  whynow collect                 fetch job-board signals (cached; --offline to use the cache only)
+  whynow collect                 fetch job-board, blog and changelog signals (cached; --offline uses the cache only)
   whynow evidence evidence.csv   add evidence you found yourself
   whynow rank                    rank accounts; --out writes CSV, Markdown and HTML
   whynow show "Account name"     explain one account's score
@@ -20,15 +20,16 @@ from . import __version__, report
 from .config import TEMPLATE, Config, ConfigError, load
 from .importer import ImportError_, read_accounts
 from .scoring import rank
-from .signals import job_evidence
+from .signals import FEED_SOURCES, feed_evidence, job_evidence
+from .sources.feeds import get_feed
 from .sources.jobs import SourceError, get_jobs
 from .sources.manual import EvidenceFileError, read_evidence
 from .store import Store
 
 DEMO_DIR = Path(__file__).parent / "demo"
 
-ACCOUNTS_TEMPLATE = ("name,domain,industry,employees,region,tech,careers_url,notes\n"
-                     "Example Co,example.com,SaaS,450,India,postgres;kafka,https://jobs.lever.co/exampleco,\n")
+ACCOUNTS_TEMPLATE = ("name,domain,industry,employees,region,tech,careers_url,blog_rss,changelog_rss,notes\n"
+                     "Example Co,example.com,SaaS,450,India,postgres;kafka,https://jobs.lever.co/exampleco,https://example.com/blog/rss.xml,,\n")
 EVIDENCE_TEMPLATE = ("account,type,claim,source_url,published_at,confidence,snippet\n"
                      "Example Co,launch.product,Launched a public API for partners,https://example.com/changelog,2026-12-01,confirmed,\n")
 
@@ -72,27 +73,51 @@ def do_import(store: Store, path, replace: bool) -> int:
         print(f"  warning: {w}")
     n = store.upsert_accounts(accounts, replace=replace)
     with_board = sum(1 for a in accounts if a.job_board and a.job_board_token)
-    print(f"Imported {n} accounts ({with_board} with a job board).")
+    with_feed = sum(1 for a in accounts if a.blog_rss or a.changelog_rss)
+    print(f"Imported {n} accounts ({with_board} with a job board, {with_feed} with a blog or changelog feed).")
     return n
 
 
 def do_collect(store: Store, cfg: Config, cache: Path, offline: bool, today: date, quiet: bool = False) -> int:
-    total, problems = 0, []
-    accounts = [a for a in store.accounts() if a.job_board and a.job_board_token]
+    """Refresh evidence from every source an account has: job board, blog feed, changelog feed."""
+    accounts = store.accounts()
+    counts = {"job board": 0, "company blog": 0, "changelog": 0}
+    checked = failed = 0
+    problems = []
     for a in accounts:
-        try:
-            jobs = get_jobs(a.job_board, a.job_board_token, cache_dir=cache, offline=offline)
-        except SourceError as e:
-            problems.append(f"{a.name}: {e}")
-            continue
-        items = job_evidence(a, jobs, cfg, today)
-        store.replace_evidence(a.id, "job board", items)
-        total += len(items)
-        if not quiet:
-            print(f"  {a.name:<30} {len(jobs):>3} open roles, {len(items)} relevant")
+        found = []
+        if a.job_board and a.job_board_token:
+            checked += 1
+            try:
+                jobs = get_jobs(a.job_board, a.job_board_token, cache_dir=cache, offline=offline)
+                items = job_evidence(a, jobs, cfg, today)
+                store.replace_evidence(a.id, "job board", items)
+                counts["job board"] += len(items)
+                found.append(f"{len(jobs)} open roles, {len(items)} relevant")
+            except SourceError as e:
+                failed += 1
+                problems.append(f"{a.name}: {e}")
+        for field, (source, kind) in FEED_SOURCES.items():
+            url = getattr(a, field)
+            if not url:
+                continue
+            checked += 1
+            try:
+                posts = get_feed(url, cache_dir=cache, offline=offline)
+                items = feed_evidence(a, posts, field, cfg, today)
+                store.replace_evidence(a.id, source, items)
+                counts[source] += len(items)
+                found.append(f"{len(items)} of {len(posts)} {kind.lower()}s relevant")
+            except SourceError as e:
+                failed += 1
+                problems.append(f"{a.name}: {e}")
+        if found and not quiet:
+            print(f"  {a.name:<30} " + "; ".join(found))
     for p in problems:
         print(f"  could not check {p}")
-    print(f"Collected {total} job-board signals from {len(accounts) - len(problems)} of {len(accounts)} boards.")
+    total = sum(counts.values())
+    print(f"Collected {total} signals ({counts['job board']} hiring, {counts['company blog']} blog, "
+          f"{counts['changelog']} changelog) from {checked - failed} of {checked} sources.")
     return total
 
 
@@ -214,7 +239,7 @@ def build_parser() -> argparse.ArgumentParser:
     common(sp, config=False)
     sp.set_defaults(func=cmd_import)
 
-    sp = sub.add_parser("collect", help="fetch job-board signals")
+    sp = sub.add_parser("collect", help="fetch job-board, blog and changelog signals")
     sp.add_argument("--cache", default=".whynow-cache", help="folder for saved responses")
     sp.add_argument("--offline", action="store_true", help="use saved responses only")
     common(sp)

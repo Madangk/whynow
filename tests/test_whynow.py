@@ -14,7 +14,8 @@ from whynow.config import TEMPLATE, ConfigError, load, parse
 from whynow.importer import parse_careers_url, read_accounts
 from whynow.models import Account, Evidence
 from whynow.scoring import ACT_NOW, DEPRIORITISE, OPPORTUNISTIC, WATCH, bucket, decay, fit, timing
-from whynow.signals import find_tech, job_evidence, match_job
+from whynow.signals import feed_evidence, find_tech, job_evidence, match_feed_item, match_job
+from whynow.sources import feeds
 from whynow.sources.jobs import Job, SourceError, get_jobs, normalise
 from whynow.sources.manual import read_evidence
 from whynow.store import Store
@@ -122,6 +123,61 @@ class TestSignals(unittest.TestCase):
         self.assertEqual(items[0].source, "job board (Ashby)")
 
 
+RSS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>Acme</title>
+<item><title>Announcing our Series B</title><link>https://acme.com/b</link><pubDate>Mon, 14 Dec 2026 09:00:00 GMT</pubDate>
+<description>&lt;p&gt;We raised money.&lt;/p&gt;</description></item>
+<item><title>Introducing the Acme API</title><link>https://acme.com/api</link><pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate></item>
+<item><title>Holiday party photos</title><link>https://acme.com/party</link><pubDate>Fri, 18 Dec 2026 09:00:00 GMT</pubDate></item>
+<item><title></title><link>https://acme.com/empty</link></item>
+</channel></rss>"""
+
+ATOM = b"""<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Eng</title>
+<entry><title>Migrating off nightly batch to Kafka</title><link rel="alternate" href="https://acme.com/eng/1"/>
+<updated>2026-12-10T08:00:00Z</updated><summary>We moved to streaming with Kafka and Flink.</summary></entry>
+</feed>"""
+
+
+class TestFeeds(unittest.TestCase):
+    def test_rss_parses_newest_first_and_skips_untitled(self):
+        items = feeds.parse(RSS)
+        self.assertEqual([i.title for i in items], ["Holiday party photos", "Announcing our Series B", "Introducing the Acme API"])
+        self.assertEqual(items[1].published, date(2026, 12, 14))
+        self.assertEqual(items[1].summary, "We raised money.")
+
+    def test_atom_parses_link_date_and_summary(self):
+        (item,) = feeds.parse(ATOM)
+        self.assertEqual((item.url, item.published), ("https://acme.com/eng/1", date(2026, 12, 10)))
+
+    def test_titles_map_to_signal_types_in_config_order(self):
+        c = cfg()
+        items = {i.title: i for i in feeds.parse(RSS) + feeds.parse(ATOM)}
+        self.assertEqual(match_feed_item(items["Announcing our Series B"], c).type, "funding.round")  # not launch
+        self.assertEqual(match_feed_item(items["Introducing the Acme API"], c).type, "launch.product")
+        self.assertEqual(match_feed_item(items["Migrating off nightly batch to Kafka"], c).type, "blog.data_pain")
+        self.assertIsNone(match_feed_item(items["Holiday party photos"], c))
+
+    def test_feed_evidence_carries_source_link_and_tech(self):
+        acc = Account("acme", "Acme", blog_rss="https://acme.com/eng/feed")
+        (e,) = feed_evidence(acc, feeds.parse(ATOM), "blog_rss", cfg(), TODAY)
+        self.assertEqual((e.source, e.source_url, e.claim), ("company blog", "https://acme.com/eng/1",
+                                                            "Blog post: Migrating off nightly batch to Kafka"))
+        self.assertEqual(sorted(e.tech), ["flink", "kafka"])
+
+    def test_unsafe_or_broken_feeds_are_refused_clearly(self):
+        with self.assertRaisesRegex(SourceError, "entities"):
+            feeds.parse(b'<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "b">]><rss></rss>')
+        with self.assertRaisesRegex(SourceError, "not a valid"):
+            feeds.parse(b"<html><body>not a feed")
+
+    def test_feed_cache_and_offline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            url = "https://acme.com/eng/feed"
+            with self.assertRaisesRegex(SourceError, "nothing cached"):
+                feeds.get_feed(url, cache_dir=Path(tmp), offline=True)
+            feeds.cache_path(Path(tmp), url).write_bytes(ATOM)
+            self.assertEqual(len(feeds.get_feed(url, cache_dir=Path(tmp), offline=True)), 1)
+
+
 class TestScoring(unittest.TestCase):
     def test_decay_halves_each_half_life(self):
         self.assertAlmostEqual(decay(40, 0, 30), 40)
@@ -207,8 +263,11 @@ class TestEndToEnd(unittest.TestCase):
             h = next(r for r in ranked if r.account.name == "Harbourline Logistics")
             self.assertEqual((round(h.fit.score), round(h.timing), round(h.priority), h.bucket), (78, 55, 69, ACT_NOW))
             self.assertEqual([round(t.contribution, 1) for t in h.counted], [24.4, 15.7, 14.6])
-            inferred = [t for t in h.counted if t.evidence.confidence == "inferred"]
-            self.assertEqual(len(inferred), 1)
+            self.assertEqual([t.evidence.source for t in h.counted], ["job board (Ashby)", "company blog", "changelog"])
+            n = next(r for r in ranked if r.account.name == "Nimbus Grocers")
+            self.assertEqual(n.top.evidence.confidence, "inferred")
+            g = next(r for r in ranked if r.account.name == "Glasshouse Analytics")
+            self.assertEqual(g.bucket, OPPORTUNISTIC)  # its blog post lifted timing past 40
             for name in ("ranked.csv", "ranked.md", "report.html"):
                 self.assertTrue((Path(tmp) / name).stat().st_size > 500, name)
             page = (Path(tmp) / "report.html").read_text()

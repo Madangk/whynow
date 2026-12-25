@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Try the live demo
+    url: https://madangk.github.io/whynow/demo/
+    about: See a ranked list on fictional accounts before you install anything.

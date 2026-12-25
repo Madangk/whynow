@@ -1,8 +1,15 @@
 # whynow
 
+[![tests](https://github.com/Madangk/whynow/actions/workflows/tests.yml/badge.svg)](https://github.com/Madangk/whynow/actions/workflows/tests.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
+[![No API keys](https://img.shields.io/badge/API%20keys-none%20needed-0f6b4f.svg)](#try-it-in-two-minutes)
+
 **Which accounts should I work this week, and why now?**
 
 whynow ranks your target accounts by **fit** (do they match your ideal customer profile?) and **timing** (is something happening there right now?). Every score links back to dated, public evidence you can open and check: a job post, a launch, a new leader. It is open source, runs on your laptop, and needs no API keys.
+
+**[Open the live demo](https://madangk.github.io/whynow/demo/)** · [Run it in GitHub Codespaces](https://codespaces.new/Madangk/whynow?quickstart=1) · [Suggest a signal](https://github.com/Madangk/whynow/issues/new/choose)
 
 Built by **Madan Gopal Koushik**, Senior Enterprise Account Executive, with AI coding tools.
 
@@ -34,13 +41,13 @@ python -m whynow demo
 
 ```
   #  Account                Bucket         Priority  Fit  Timing  Why now
-  1  Quillon Cloud          Act now              85   91      77  Hiring: VP Data, 1 day ago (+2 more)
+  1  Quillon Cloud          Act now              93   91      96  Hiring: VP Data, 1 day ago (+3 more)
   2  Cobalt Pay             Act now              81   95      60  Hiring: Head of Data Platform, 4 days ago (+1 more)
   ...
   6  Harbourline Logistics  Act now              69   78      55  Hiring: Senior Data Engineer, Real-time Pipelines, 9 days ago (+2 more)
-  7  Tessellate Games       Watch                63   80      37  Hiring: Data Engineer, Player Telemetry, 17 days ago (+1 more)
+  7  Sable Systems          Watch                65   88      30  Blog post: Sable Systems appoints a new VP of Engineering, 12 days ago
 
-Act now: 6   Watch: 7   Opportunistic: 3   Deprioritise: 9
+Act now: 6   Watch: 7   Opportunistic: 4   Deprioritise: 8
 ```
 
 Then open `whynow-demo/report.html` in your browser. To see everything behind one account:
@@ -61,13 +68,15 @@ Fit: 78 of 100
 Timing: 55 of 100 (as of 2026-12-22)
  + 24.4  Hiring: Senior Data Engineer, Real-time Pipelines
          Hiring data engineers | job board (Ashby) | 2026-12-13 (9 days ago) | weight 30, half-life 30 days
- + 15.7  Engineering blog post on cutting dashboard latency by moving tracking data off nightly batch jobs
-         Engineering blog on a data problem | added by you | 2026-12-01 (21 days ago) | weight 20, half-life 60 days
- + 14.6  Launched a Shipment Tracking API for customers, which likely raises demand for fresh data [inferred]
-         Product launch that adds data load | added by you | 2026-11-17 (35 days ago) | weight 25, half-life 45 days
+ + 15.7  Blog post: How we cut dashboard latency by moving tracking data off nightly batch jobs
+         Engineering blog on a data problem | company blog | 2026-12-01 (21 days ago) | weight 20, half-life 60 days
+ + 14.6  Changelog: Introducing the Shipment Tracking API
+         Product launch that adds data load | changelog | 2026-11-17 (35 days ago) | weight 25, half-life 45 days
 ```
 
-The demo seller (Lumen Data Cloud) and all 25 accounts are fictional. The job boards are read from saved files, so the demo works offline.
+The demo seller (Lumen Data Cloud) and all 25 accounts are fictional. Job boards and feeds are read from saved files, so the demo works offline.
+
+No Python? [Open it in GitHub Codespaces](https://codespaces.new/Madangk/whynow?quickstart=1): the demo runs in your browser (uses your free Codespaces hours).
 
 ## Use it on your own accounts
 
@@ -77,18 +86,32 @@ whynow init                   # creates whynow.toml, accounts.csv and evidence.c
 ```
 
 1. **Describe your ICP** in `whynow.toml`: industries, size bands, regions, the technologies that suggest a fit, and the signals that matter. Every setting is explained in the file.
-2. **List your accounts** in `accounts.csv`. Most CRM exports work as they are: whynow recognises common column names such as `Account Name`, `Website` and `Employee Count`. Add a `careers_url` column with the company's Greenhouse, Lever or Ashby jobs page to collect hiring signals.
+2. **List your accounts** in `accounts.csv`. Most CRM exports work as they are: whynow recognises common column names such as `Account Name`, `Website` and `Employee Count`. Add a `careers_url` column with the company's Greenhouse, Lever or Ashby jobs page to collect hiring signals, and `blog_rss` or `changelog_rss` with a feed URL to collect launches, funding news, new leaders and engineering posts.
 3. **Run it:**
 
 ```bash
 whynow import accounts.csv
-whynow collect                # reads public job boards; saved to .whynow-cache/
+whynow collect                # reads job boards and feeds; saved to .whynow-cache/
 whynow evidence evidence.csv  # optional: things you found yourself
 whynow rank --out out/        # prints the ranking and writes CSV, Markdown and HTML
 whynow show "Account name"    # explains one account
 ```
 
 `whynow rank --bucket "Act now"` shows just this week's list. `ranked.csv` opens in Excel or Google Sheets, or imports into your CRM.
+
+### Blog and changelog feeds
+
+Most company blogs, changelogs and newsrooms publish an RSS or Atom feed, often at `/feed`, `/rss.xml` or `/blog/rss`. whynow matches each post title against `feed_keywords` in your config:
+
+| Post title | Becomes |
+|---|---|
+| Announcing our Series C | `funding.round` |
+| Introducing the Shipment Tracking API | `launch.product` |
+| Acme appoints a new Chief Data Officer | `leadership.new_data_leader` |
+| How we cut dashboard latency by moving off nightly batch | `blog.data_pain` |
+| Holiday party photos | nothing |
+
+Edit the keywords to match what your buyers write about.
 
 ### Adding evidence yourself
 
@@ -131,21 +154,24 @@ All weights and thresholds are in `whynow.toml`.
 | `whynow/importer.py` | Reads account CSVs, including CRM exports and careers URLs |
 | `whynow/store.py` | SQLite storage for accounts and evidence (one local file) |
 | `whynow/sources/jobs.py` | Greenhouse, Lever and Ashby public job boards, with a cache |
+| `whynow/sources/feeds.py` | RSS and Atom feeds from company blogs, changelogs and newsrooms |
 | `whynow/sources/manual.py` | Evidence you add yourself |
-| `whynow/signals.py` | Turns job posts into evidence: signal type and technologies named |
+| `whynow/signals.py` | Turns job posts and feed posts into evidence: signal type and technologies named |
 | `whynow/scoring.py` | Fit, timing decay, priority and buckets |
 | `whynow/report.py` | Terminal table, account explanations, CSV, Markdown and HTML |
-| `whynow/demo/` | The fictional demo: 25 accounts, saved job boards, evidence, config |
-| `tests/` | 24 tests. They run offline and fail if anything touches the network |
+| `whynow/demo/` | The fictional demo: 25 accounts, saved job boards and feeds, evidence, config |
+| `docs/` | The landing page and live demo on GitHub Pages |
+| `tests/` | 30 tests. They run offline and fail if anything touches the network |
 
 The job-board code comes from [buying-signal-tracker](https://github.com/Madangk/buying-signal-tracker) and the ICP scoring from [territory-planner](https://github.com/Madangk/territory-planner). No packages to install: whynow uses only Python's standard library.
 
 ## Roadmap
 
 - [x] **v0.1:** import, job-board signals, evidence you add yourself, fit and timing scoring, ranked list with evidence, offline demo
-- [ ] **v0.2:** company blogs, changelogs and newsrooms via RSS; GitHub organisation activity; a local web page to review accounts
-- [ ] **v0.3:** outreach drafts where every factual sentence cites its evidence, with checks that block invented facts; you approve and export, whynow never sends
-- [ ] **v0.4:** outcome logging and one-variable message experiments with honest small-sample statistics
+- [x] **v0.2:** company blogs, changelogs and newsrooms via RSS and Atom; live demo page; Codespaces
+- [ ] **v0.3:** GitHub organisation activity; a local web page to review accounts
+- [ ] **v0.4:** outreach drafts where every factual sentence cites its evidence, with checks that block invented facts; you approve and export, whynow never sends
+- [ ] **v0.5:** outcome logging and one-variable message experiments with honest small-sample statistics
 
 Good first contributions: a new evidence source (see [docs/adding-a-source.md](docs/adding-a-source.md)), a CRM export format, or signal presets for other industries.
 
@@ -157,6 +183,10 @@ Good first contributions: a new evidence source (see [docs/adding-a-source.md](d
 - **Tests never touch the network.** Add saved responses to the test fixtures instead.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## If this is useful
+
+Star the repo so other sellers can find it, and tell me which signal you'd add next: [suggest a signal](https://github.com/Madangk/whynow/issues/new/choose). The best ideas go into the next version.
 
 ## License
 

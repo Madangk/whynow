@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>harbourline blog</title>
+<entry><title>How we cut dashboard latency by moving tracking data off nightly batch jobs</title><link rel="alternate" href="https://example.com/demo/harbourline/posts/1"/><id>https://example.com/demo/harbourline/posts/1</id><published>2026-12-01T08:00:00Z</published><summary>Our shipment dashboards lagged by hours. Here is how we started moving to streaming with Kafka.</summary></entry>
+<entry><title>Meet the team: our Memphis warehouse</title><link rel="alternate" href="https://example.com/demo/harbourline/posts/2"/><id>https://example.com/demo/harbourline/posts/2</id><published>2026-11-10T08:00:00Z</published><summary>A day on the floor with our operations crew.</summary></entry>
+</feed>

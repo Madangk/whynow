@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "whynow"
-version = "0.1.0"
+version = "0.2.0"
 description = "Evidence-first account prioritisation for B2B tech sales: which accounts to work, and why now."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel><title>harbourline</title>
+<item><title>Bug fixes and performance improvements</title><link>https://example.com/demo/harbourline/posts/1</link><pubDate>Thu, 10 Dec 2026 08:00:00 +0000</pubDate><description>Smaller fixes across the app.</description></item>
+<item><title>Introducing the Shipment Tracking API</title><link>https://example.com/demo/harbourline/posts/2</link><pubDate>Tue, 17 Nov 2026 08:00:00 +0000</pubDate><description>Customers can now pull live shipment status into their own systems.</description></item>
+</channel></rss>

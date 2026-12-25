@@ -4,6 +4,7 @@ from typing import List, Optional
 
 from .config import Config, SignalType, word_pattern
 from .models import CONFIRMED, Account, Evidence
+from .sources.feeds import FeedItem
 from .sources.jobs import NAMES, Job
 
 
@@ -35,4 +36,31 @@ def job_evidence(account: Account, jobs: List[Job], cfg: Config, fetched: date) 
             source=f"job board ({board})", source_url=job.url or "",
             published_at=job.posted_at, fetched_at=fetched, confidence=CONFIRMED,
             snippet=where, tech=find_tech(f"{job.title} {job.description}", cfg)))
+    return out
+
+
+FEED_SOURCES = {"blog_rss": ("company blog", "Blog post"), "changelog_rss": ("changelog", "Changelog")}
+
+
+def match_feed_item(item: FeedItem, cfg: Config) -> Optional[SignalType]:
+    """The first signal type whose feed keywords appear in the post title."""
+    text = item.title.lower()
+    for s in cfg.feed_signals:
+        if any(p.search(text) for p in s.feed_patterns):
+            return s
+    return None
+
+
+def feed_evidence(account: Account, items: List[FeedItem], field: str, cfg: Config, fetched: date) -> List[Evidence]:
+    """One evidence item per post whose title matches a signal type. Other posts are left out."""
+    source, kind = FEED_SOURCES[field]
+    out = []
+    for item in items:
+        sig = match_feed_item(item, cfg)
+        if not sig:
+            continue
+        out.append(Evidence(
+            account_id=account.id, type=sig.type, claim=f"{kind}: {item.title}", source=source,
+            source_url=item.url or getattr(account, field), published_at=item.published, fetched_at=fetched,
+            confidence=CONFIRMED, snippet=item.summary[:160], tech=find_tech(f"{item.title} {item.summary}", cfg)))
     return out
