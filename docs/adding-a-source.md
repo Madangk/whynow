@@ -1,6 +1,6 @@
 # Adding an evidence source
 
-A source turns something public about a company into `Evidence` items. The job-board source in `whynow/sources/jobs.py` is the reference example.
+A source turns something public about a company into `Evidence` items. The job-board source in `whynow/sources/jobs.py` is the reference example; `whynow/sources/github.py` shows how to handle an API rate limit.
 
 ## What a source must do
 

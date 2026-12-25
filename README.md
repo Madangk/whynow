@@ -45,9 +45,10 @@ python -m whynow demo
   2  Cobalt Pay             Act now              81   95      60  Hiring: Head of Data Platform, 4 days ago (+1 more)
   ...
   6  Harbourline Logistics  Act now              69   78      55  Hiring: Senior Data Engineer, Real-time Pipelines, 9 days ago (+2 more)
-  7  Sable Systems          Watch                65   88      30  Blog post: Sable Systems appoints a new VP of Engineering, 12 days ago
+  7  Tessellate Games       Act now              68   80      50  Hiring: Data Engineer, Player Telemetry, 17 days ago (+2 more)
+  8  Sable Systems          Watch                65   88      30  Blog post: Sable Systems appoints a new VP of Engineering, 12 days ago
 
-Act now: 6   Watch: 7   Opportunistic: 4   Deprioritise: 8
+Act now: 7   Watch: 6   Opportunistic: 4   Deprioritise: 8
 ```
 
 Then open `whynow-demo/report.html` in your browser. To see everything behind one account:
@@ -74,7 +75,7 @@ Timing: 55 of 100 (as of 2026-12-22)
          Product launch that adds data load | changelog | 2026-11-17 (35 days ago) | weight 25, half-life 45 days
 ```
 
-The demo seller (Lumen Data Cloud) and all 25 accounts are fictional. Job boards and feeds are read from saved files, so the demo works offline.
+The demo seller (Lumen Data Cloud) and all 25 accounts are fictional. Job boards, feeds and GitHub repos are read from saved files, so the demo works offline.
 
 No Python? [Open it in GitHub Codespaces](https://codespaces.new/Madangk/whynow?quickstart=1): the demo runs in your browser (uses your free Codespaces hours).
 
@@ -86,12 +87,12 @@ whynow init                   # creates whynow.toml, accounts.csv and evidence.c
 ```
 
 1. **Describe your ICP** in `whynow.toml`: industries, size bands, regions, the technologies that suggest a fit, and the signals that matter. Every setting is explained in the file.
-2. **List your accounts** in `accounts.csv`. Most CRM exports work as they are: whynow recognises common column names such as `Account Name`, `Website` and `Employee Count`. Add a `careers_url` column with the company's Greenhouse, Lever or Ashby jobs page to collect hiring signals, and `blog_rss` or `changelog_rss` with a feed URL to collect launches, funding news, new leaders and engineering posts.
+2. **List your accounts** in `accounts.csv`. Most CRM exports work as they are: whynow recognises common column names such as `Account Name`, `Website` and `Employee Count`. Add a `careers_url` column with the company's Greenhouse, Lever or Ashby jobs page to collect hiring signals, `blog_rss` or `changelog_rss` with a feed URL to collect launches, funding news, new leaders and engineering posts, and `github_org` with the company's GitHub organisation to spot new public repos.
 3. **Run it:**
 
 ```bash
 whynow import accounts.csv
-whynow collect                # reads job boards and feeds; saved to .whynow-cache/
+whynow collect                # reads job boards, feeds and GitHub; saved to .whynow-cache/
 whynow evidence evidence.csv  # optional: things you found yourself
 whynow rank --out out/        # prints the ranking and writes CSV, Markdown and HTML
 whynow show "Account name"    # explains one account
@@ -113,6 +114,19 @@ Most company blogs, changelogs and newsrooms publish an RSS or Atom feed, often 
 
 Edit the keywords to match what your buyers write about.
 
+### GitHub organisations
+
+Many tech companies publish code on GitHub. When a company makes a new repository public that names a technology you care about, its engineers are working on that problem right now. Put the organisation in a `github_org` column (`acme` or `https://github.com/acme` both work) and `whynow collect` checks its public repositories through GitHub's public API. No token or account is needed.
+
+| New public repo | Becomes |
+|---|---|
+| `telemetry-sink`: "Ship gameplay events from Spark jobs into ClickHouse" | `github.new_repo`, and spark and clickhouse count towards fit |
+| `website`: "Our marketing site" | nothing |
+| A fork of someone else's project | nothing |
+| An archived repo, or one made public more than 120 days ago | nothing |
+
+Matching uses `repo_keywords` in `whynow.toml` against the repo's name, description, topics and language. The evidence links to the repo and is dated the day it was created. whynow makes one request per organisation, pauses between them, and caches the answer. GitHub allows 60 requests an hour without a token; if you hit that, whynow skips GitHub for the rest of the run and tells you to try again later. Only repository facts are read, never anything about the people behind them.
+
 ### Adding evidence yourself
 
 Not everything is on a job board. If you read about a launch, a funding round or a new data leader, add it to `evidence.csv`:
@@ -125,7 +139,7 @@ Every row needs a source link and a date, so it can be checked and ages like any
 
 ## How the scoring works
 
-**Fit (0 to 100)** adds four parts from your config: industry, company size, technology fit and region. Technologies come from your accounts file and from the text of relevant job posts.
+**Fit (0 to 100)** adds four parts from your config: industry, company size, technology fit and region. Technologies come from your accounts file and from the text of relevant job posts, blog posts and GitHub repos.
 
 **Timing (0 to 100)** adds up recent signals. Each signal type has a weight and a half-life, so evidence fades as it ages:
 
@@ -155,13 +169,14 @@ All weights and thresholds are in `whynow.toml`.
 | `whynow/store.py` | SQLite storage for accounts and evidence (one local file) |
 | `whynow/sources/jobs.py` | Greenhouse, Lever and Ashby public job boards, with a cache |
 | `whynow/sources/feeds.py` | RSS and Atom feeds from company blogs, changelogs and newsrooms |
+| `whynow/sources/github.py` | New public repositories from a company's GitHub organisation, with a cache |
 | `whynow/sources/manual.py` | Evidence you add yourself |
-| `whynow/signals.py` | Turns job posts and feed posts into evidence: signal type and technologies named |
+| `whynow/signals.py` | Turns job posts, feed posts and GitHub repos into evidence: signal type and technologies named |
 | `whynow/scoring.py` | Fit, timing decay, priority and buckets |
 | `whynow/report.py` | Terminal table, account explanations, CSV, Markdown and HTML |
-| `whynow/demo/` | The fictional demo: 25 accounts, saved job boards and feeds, evidence, config |
+| `whynow/demo/` | The fictional demo: 25 accounts, saved job boards, feeds and GitHub repos, evidence, config |
 | `docs/` | The landing page and live demo on GitHub Pages |
-| `tests/` | 30 tests. They run offline and fail if anything touches the network |
+| `tests/` | 39 tests. They run offline and fail if anything touches the network |
 
 The job-board code comes from [buying-signal-tracker](https://github.com/Madangk/buying-signal-tracker) and the ICP scoring from [territory-planner](https://github.com/Madangk/territory-planner). No packages to install: whynow uses only Python's standard library.
 
@@ -170,6 +185,8 @@ The job-board code comes from [buying-signal-tracker](https://github.com/Madangk
 - [x] **v0.1:** import, job-board signals, evidence you add yourself, fit and timing scoring, ranked list with evidence, offline demo
 - [x] **v0.2:** company blogs, changelogs and newsrooms via RSS and Atom; live demo page; Codespaces
 - [ ] **v0.3:** GitHub organisation activity; a local web page to review accounts
+  - [x] **v0.3.0:** new public GitHub repos that name your fit technologies, as dated evidence
+  - [ ] a local web page (`whynow serve`) to review the ranked list and each account's evidence
 - [ ] **v0.4:** outreach drafts where every factual sentence cites its evidence, with checks that block invented facts; you approve and export, whynow never sends
 - [ ] **v0.5:** outcome logging and one-variable message experiments with honest small-sample statistics
 

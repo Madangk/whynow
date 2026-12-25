@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "whynow"
-version = "0.2.0"
+version = "0.3.0"
 description = "Evidence-first account prioritisation for B2B tech sales: which accounts to work, and why now."
 readme = "README.md"
 license = "Apache-2.0"
@@ -23,4 +23,4 @@ whynow = "whynow.cli:main"
 include = ["whynow*"]
 
 [tool.setuptools.package-data]
-whynow = ["templates/*.toml", "demo/*.csv", "demo/*.toml", "demo/cache/*.json"]
+whynow = ["templates/*.toml", "demo/*.csv", "demo/*.toml", "demo/cache/*.json", "demo/cache/*.xml"]

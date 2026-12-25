@@ -61,8 +61,9 @@ points = { "India" = 20, "Southeast Asia" = 18, "Middle East" = 15, "Europe" = 1
 # ignored. Timing = the strongest item of each type, added up, capped at 100.
 #
 # keywords are matched against job titles; feed_keywords against the titles of
-# blog, changelog and newsroom posts. An item gets the first matching type in
-# this list, so put the most specific types first. Any type can also be used for
+# blog, changelog and newsroom posts; repo_keywords against new public GitHub
+# repositories (name, description, topics and language). An item gets the first
+# matching type in this list, so put the most specific types first. Any type can also be used for
 # evidence you add yourself (evidence.csv).
 
 [[signals]]
@@ -128,3 +129,13 @@ weight = 20
 half_life_days = 60
 max_age_days = 180
 feed_keywords = ["latency", "migration", "migrating", "real-time", "batch", "pipeline", "pipelines", "data platform", "streaming", "warehouse", "scaling"]
+
+[[signals]]
+type = "github.new_repo"
+label = "New public repo using a fit technology"
+weight = 15
+half_life_days = 45
+max_age_days = 120
+# Matched against repositories the company's GitHub organisation made public
+# recently. Forks and archived repos are skipped.
+repo_keywords = ["kafka", "spark", "airflow", "snowflake", "databricks", "bigquery", "redshift", "postgres", "dbt", "clickhouse", "flink", "data pipeline", "streaming", "etl", "data platform"]

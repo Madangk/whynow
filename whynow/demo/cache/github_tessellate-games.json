@@ -1,0 +1,44 @@
+[
+ {
+  "name": "telemetry-sink",
+  "full_name": "tessellate-games/telemetry-sink",
+  "html_url": "https://example.com/demo/github/tessellate-games/telemetry-sink",
+  "description": "Ship gameplay events from Spark jobs into ClickHouse for live dashboards",
+  "fork": false,
+  "archived": false,
+  "language": "Go",
+  "topics": [
+   "clickhouse",
+   "spark",
+   "telemetry"
+  ],
+  "created_at": "2026-12-09T09:00:00Z",
+  "pushed_at": "2026-12-09T09:00:00Z"
+ },
+ {
+  "name": "ui-toolkit",
+  "full_name": "tessellate-games/ui-toolkit",
+  "html_url": "https://example.com/demo/github/tessellate-games/ui-toolkit",
+  "description": "Our fork of an open-source UI toolkit",
+  "fork": true,
+  "archived": false,
+  "language": "C#",
+  "topics": [],
+  "created_at": "2026-12-18T09:00:00Z",
+  "pushed_at": "2026-12-18T09:00:00Z"
+ },
+ {
+  "name": "level-editor",
+  "full_name": "tessellate-games/level-editor",
+  "html_url": "https://example.com/demo/github/tessellate-games/level-editor",
+  "description": "Tools for building levels",
+  "fork": false,
+  "archived": false,
+  "language": "C#",
+  "topics": [
+   "gamedev"
+  ],
+  "created_at": "2026-06-02T09:00:00Z",
+  "pushed_at": "2026-06-02T09:00:00Z"
+ }
+]

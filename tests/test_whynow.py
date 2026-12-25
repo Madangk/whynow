@@ -4,6 +4,7 @@ import io
 import json
 import tempfile
 import unittest
+import urllib.error
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -14,8 +15,8 @@ from whynow.config import TEMPLATE, ConfigError, load, parse
 from whynow.importer import parse_careers_url, read_accounts
 from whynow.models import Account, Evidence
 from whynow.scoring import ACT_NOW, DEPRIORITISE, OPPORTUNISTIC, WATCH, bucket, decay, fit, timing
-from whynow.signals import feed_evidence, find_tech, job_evidence, match_feed_item, match_job
-from whynow.sources import feeds
+from whynow.signals import feed_evidence, find_tech, github_evidence, job_evidence, match_feed_item, match_job, match_repo
+from whynow.sources import feeds, github
 from whynow.sources.jobs import Job, SourceError, get_jobs, normalise
 from whynow.sources.manual import read_evidence
 from whynow.store import Store
@@ -178,6 +179,115 @@ class TestFeeds(unittest.TestCase):
             self.assertEqual(len(feeds.get_feed(url, cache_dir=Path(tmp), offline=True)), 1)
 
 
+def repo(name, created, description="", language="", topics=None, fork=False, archived=False):
+    return {"name": name, "html_url": f"https://github.com/acme/{name}", "description": description,
+            "language": language, "topics": topics or [], "fork": fork, "archived": archived,
+            "created_at": f"{created}T10:00:00Z" if created else None, "pushed_at": None}
+
+
+REPOS = [
+    repo("kafka-connect-tracking", "2026-12-12", "Stream tracking events", "Java", ["kafka"]),
+    repo("dbt_models", "2026-11-30", None, "Python"),
+    repo("website", "2026-12-20", "Our marketing site", "TypeScript"),
+    repo("spark", "2026-12-18", "Our fork of Apache Spark", "Scala", fork=True),
+    repo("old-etl", "2026-12-01", "ETL scripts", "Python", archived=True),
+    repo("airflow-dags", "2026-03-01", "Airflow DAGs", "Python"),
+    repo("no-date-flink", None, "Flink jobs"),
+    {"name": "broken"},
+]
+
+
+class TestGitHub(unittest.TestCase):
+    def setUp(self):
+        patcher = mock.patch.object(urllib.request, "urlopen", no_network)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_org_names_and_urls_are_cleaned(self):
+        self.assertEqual(github.clean_org("https://github.com/Acme-Inc/"), "acme-inc")
+        self.assertEqual(github.clean_org("github.com/acme/some-repo"), "acme")
+        self.assertEqual(github.clean_org("@acme"), "acme")
+        self.assertEqual(github.clean_org("acme"), "acme")
+        self.assertEqual(github.clean_org("not an org!"), "")
+        self.assertEqual(github.clean_org("-acme"), "")
+
+    def test_normalise_skips_broken_items_and_sorts_newest_first(self):
+        repos = github.normalise(REPOS)
+        self.assertEqual(len(repos), 7)
+        self.assertEqual(repos[0].name, "website")
+        self.assertEqual(repos[-1].name, "no-date-flink")
+        self.assertIn("dbt models", next(r for r in repos if r.name == "dbt_models").text)
+        with self.assertRaises(SourceError):
+            github.normalise({"message": "Not Found"})
+
+    def test_only_new_dated_company_repos_that_match_become_evidence(self):
+        c = cfg()
+        acc = Account("acme", "Acme", github_org="acme")
+        items = github_evidence(acc, github.normalise(REPOS), c, TODAY)
+        self.assertEqual([e.claim for e in items], ["New public repo: kafka-connect-tracking (kafka)",
+                                                    "New public repo: dbt_models (dbt)"])
+        e = items[0]
+        self.assertEqual((e.type, e.source, e.source_url, e.published_at),
+                         ("github.new_repo", "GitHub", "https://github.com/acme/kafka-connect-tracking", date(2026, 12, 12)))
+        self.assertEqual(e.tech, ["kafka"])
+        self.assertIsNone(match_repo(github.normalise([repo("website", "2026-12-20", "Our marketing site")])[0], c))
+
+    def test_github_tech_counts_towards_fit(self):
+        acc = Account("acme", "Acme", industry="SaaS", employees=500, region="India", github_org="acme")
+        f = fit(acc, github_evidence(acc, github.normalise(REPOS), cfg(), TODAY), cfg())
+        self.assertIn("(GitHub)", f.parts[2].reason)
+        self.assertEqual(f.parts[2].points, 20)
+
+    def test_cache_and_offline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(SourceError, "nothing cached"):
+                github.get_repos("acme", cache_dir=Path(tmp), offline=True)
+            github.cache_path(Path(tmp), "https://github.com/Acme").write_text(json.dumps(REPOS))
+            self.assertEqual(len(github.get_repos("acme", cache_dir=Path(tmp), offline=True)), 7)
+        self.assertEqual(len(github.get_repos("tessellate-games", cache_dir=DEMO / "cache", offline=True)), 3)
+
+    def test_rate_limit_and_missing_org_are_clear(self):
+        def limited(*a, **k):
+            raise urllib.error.HTTPError("u", 403, "rate limited", {"X-RateLimit-Remaining": "0"}, None)
+
+        def missing(*a, **k):
+            raise urllib.error.HTTPError("u", 404, "not found", {}, None)
+        with mock.patch.object(urllib.request, "urlopen", limited):
+            with self.assertRaisesRegex(github.RateLimited, "60 requests an hour"):
+                github.fetch_raw("acme")
+        with mock.patch.object(urllib.request, "urlopen", missing):
+            with self.assertRaisesRegex(SourceError, "no public GitHub organisation"):
+                github.fetch_raw("acme")
+        with self.assertRaisesRegex(SourceError, "not a GitHub organisation"):
+            github.fetch_raw("bad name/../x")  # refused before any request
+
+    def test_collect_stops_asking_github_after_the_rate_limit(self):
+        calls = []
+
+        def limited(*a, **k):
+            calls.append(a)
+            raise urllib.error.HTTPError("u", 403, "rate limited", {"X-RateLimit-Remaining": "0"}, None)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(urllib.request, "urlopen", limited):
+            with Store(Path(tmp) / "w.db") as store:
+                store.upsert_accounts([Account("a", "A", github_org="a-co"), Account("b", "B", github_org="b-co")])
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    cli.do_collect(store, cfg(), Path(tmp) / "cache", False, TODAY)
+        self.assertEqual(len(calls), 1)
+        self.assertIn("from 0 of 2 sources", buf.getvalue())
+
+    def test_import_reads_github_column(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = write(tmp, "a.csv", "name,GitHub URL\nAcme,https://github.com/Acme\nBeta,not valid!\nGamma,\n")
+            accounts, warnings = read_accounts(p)
+        self.assertEqual([a.github_org for a in accounts], ["acme", "", ""])
+        self.assertEqual(len(warnings), 1)
+
+    def test_config_has_a_github_signal(self):
+        self.assertEqual([s.type for s in cfg().repo_signals], ["github.new_repo"])
+        self.assertEqual([s.type for s in load(TEMPLATE).repo_signals], ["github.new_repo"])
+
+
 class TestScoring(unittest.TestCase):
     def test_decay_halves_each_half_life(self):
         self.assertAlmostEqual(decay(40, 0, 30), 40)
@@ -257,7 +367,7 @@ class TestEndToEnd(unittest.TestCase):
     def test_demo_matches_the_worked_example(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = self.run_demo(tmp)
-            self.assertIn("Act now: 6", out)
+            self.assertIn("Act now: 7", out)
             with Store(Path(tmp) / "demo.db") as store:
                 ranked = cli.do_rank(store, cfg(), TODAY)
             h = next(r for r in ranked if r.account.name == "Harbourline Logistics")
@@ -266,6 +376,9 @@ class TestEndToEnd(unittest.TestCase):
             self.assertEqual([t.evidence.source for t in h.counted], ["job board (Ashby)", "company blog", "changelog"])
             n = next(r for r in ranked if r.account.name == "Nimbus Grocers")
             self.assertEqual(n.top.evidence.confidence, "inferred")
+            t = next(r for r in ranked if r.account.name == "Tessellate Games")
+            self.assertEqual((t.bucket, round(t.timing)), (ACT_NOW, 50))  # its new public repo lifted timing past 40
+            self.assertIn("GitHub", [x.evidence.source for x in t.counted])
             g = next(r for r in ranked if r.account.name == "Glasshouse Analytics")
             self.assertEqual(g.bucket, OPPORTUNISTIC)  # its blog post lifted timing past 40
             for name in ("ranked.csv", "ranked.md", "report.html"):
@@ -277,7 +390,7 @@ class TestEndToEnd(unittest.TestCase):
     def test_demo_runs_twice_in_the_same_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.run_demo(tmp)
-            self.assertIn("Act now: 6", self.run_demo(tmp))
+            self.assertIn("Act now: 7", self.run_demo(tmp))
 
     def test_full_cli_flow_with_your_own_files(self):
         with tempfile.TemporaryDirectory() as tmp:

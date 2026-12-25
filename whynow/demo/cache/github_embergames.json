@@ -1,0 +1,29 @@
+[
+ {
+  "name": "bq-event-schemas",
+  "full_name": "embergames/bq-event-schemas",
+  "html_url": "https://example.com/demo/github/embergames/bq-event-schemas",
+  "description": "Shared event schemas for our BigQuery pipeline",
+  "fork": false,
+  "archived": false,
+  "language": "Python",
+  "topics": [
+   "bigquery",
+   "analytics"
+  ],
+  "created_at": "2026-12-03T09:00:00Z",
+  "pushed_at": "2026-12-03T09:00:00Z"
+ },
+ {
+  "name": "discord-bot",
+  "full_name": "embergames/discord-bot",
+  "html_url": "https://example.com/demo/github/embergames/discord-bot",
+  "description": "The bot that runs our community server",
+  "fork": false,
+  "archived": false,
+  "language": "JavaScript",
+  "topics": [],
+  "created_at": "2026-11-20T09:00:00Z",
+  "pushed_at": "2026-11-20T09:00:00Z"
+ }
+]

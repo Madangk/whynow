@@ -2,7 +2,7 @@
 
   whynow init                    create whynow.toml and starter CSVs in this folder
   whynow import accounts.csv     load your target accounts
-  whynow collect                 fetch job-board, blog and changelog signals (cached; --offline uses the cache only)
+  whynow collect                 fetch job-board, blog, changelog and GitHub signals (cached; --offline uses the cache only)
   whynow evidence evidence.csv   add evidence you found yourself
   whynow rank                    rank accounts; --out writes CSV, Markdown and HTML
   whynow show "Account name"     explain one account's score
@@ -20,16 +20,17 @@ from . import __version__, report
 from .config import TEMPLATE, Config, ConfigError, load
 from .importer import ImportError_, read_accounts
 from .scoring import rank
-from .signals import FEED_SOURCES, feed_evidence, job_evidence
+from .signals import FEED_SOURCES, GITHUB_SOURCE, feed_evidence, github_evidence, job_evidence
 from .sources.feeds import get_feed
+from .sources.github import RateLimited, get_repos
 from .sources.jobs import SourceError, get_jobs
 from .sources.manual import EvidenceFileError, read_evidence
 from .store import Store
 
 DEMO_DIR = Path(__file__).parent / "demo"
 
-ACCOUNTS_TEMPLATE = ("name,domain,industry,employees,region,tech,careers_url,blog_rss,changelog_rss,notes\n"
-                     "Example Co,example.com,SaaS,450,India,postgres;kafka,https://jobs.lever.co/exampleco,https://example.com/blog/rss.xml,,\n")
+ACCOUNTS_TEMPLATE = ("name,domain,industry,employees,region,tech,careers_url,blog_rss,changelog_rss,github_org,notes\n"
+                     "Example Co,example.com,SaaS,450,India,postgres;kafka,https://jobs.lever.co/exampleco,https://example.com/blog/rss.xml,,exampleco,\n")
 EVIDENCE_TEMPLATE = ("account,type,claim,source_url,published_at,confidence,snippet\n"
                      "Example Co,launch.product,Launched a public API for partners,https://example.com/changelog,2026-12-01,confirmed,\n")
 
@@ -74,15 +75,18 @@ def do_import(store: Store, path, replace: bool) -> int:
     n = store.upsert_accounts(accounts, replace=replace)
     with_board = sum(1 for a in accounts if a.job_board and a.job_board_token)
     with_feed = sum(1 for a in accounts if a.blog_rss or a.changelog_rss)
-    print(f"Imported {n} accounts ({with_board} with a job board, {with_feed} with a blog or changelog feed).")
+    with_github = sum(1 for a in accounts if a.github_org)
+    print(f"Imported {n} accounts ({with_board} with a job board, {with_feed} with a blog or changelog feed, "
+          f"{with_github} with a GitHub organisation).")
     return n
 
 
 def do_collect(store: Store, cfg: Config, cache: Path, offline: bool, today: date, quiet: bool = False) -> int:
-    """Refresh evidence from every source an account has: job board, blog feed, changelog feed."""
+    """Refresh evidence from every source an account has: job board, blog feed, changelog feed, GitHub."""
     accounts = store.accounts()
-    counts = {"job board": 0, "company blog": 0, "changelog": 0}
+    counts = {"job board": 0, "company blog": 0, "changelog": 0, GITHUB_SOURCE: 0}
     checked = failed = 0
+    github_limited = False
     problems = []
     for a in accounts:
         found = []
@@ -111,13 +115,31 @@ def do_collect(store: Store, cfg: Config, cache: Path, offline: bool, today: dat
             except SourceError as e:
                 failed += 1
                 problems.append(f"{a.name}: {e}")
+        if a.github_org:
+            checked += 1
+            if github_limited:
+                failed += 1
+            else:
+                try:
+                    repos = get_repos(a.github_org, cache_dir=cache, offline=offline)
+                    items = github_evidence(a, repos, cfg, today)
+                    store.replace_evidence(a.id, GITHUB_SOURCE, items)
+                    counts[GITHUB_SOURCE] += len(items)
+                    found.append(f"{len(items)} of {len(repos)} public repos relevant")
+                except RateLimited as e:
+                    github_limited = True  # stop asking GitHub until the hour is up
+                    failed += 1
+                    problems.append(f"GitHub for {a.name} and later accounts: {e}")
+                except SourceError as e:
+                    failed += 1
+                    problems.append(f"{a.name}: {e}")
         if found and not quiet:
             print(f"  {a.name:<30} " + "; ".join(found))
     for p in problems:
         print(f"  could not check {p}")
     total = sum(counts.values())
     print(f"Collected {total} signals ({counts['job board']} hiring, {counts['company blog']} blog, "
-          f"{counts['changelog']} changelog) from {checked - failed} of {checked} sources.")
+          f"{counts['changelog']} changelog, {counts[GITHUB_SOURCE]} GitHub) from {checked - failed} of {checked} sources.")
     return total
 
 
@@ -239,7 +261,7 @@ def build_parser() -> argparse.ArgumentParser:
     common(sp, config=False)
     sp.set_defaults(func=cmd_import)
 
-    sp = sub.add_parser("collect", help="fetch job-board, blog and changelog signals")
+    sp = sub.add_parser("collect", help="fetch job-board, blog, changelog and GitHub signals")
     sp.add_argument("--cache", default=".whynow-cache", help="folder for saved responses")
     sp.add_argument("--offline", action="store_true", help="use saved responses only")
     common(sp)

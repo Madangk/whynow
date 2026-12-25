@@ -29,6 +29,8 @@ class SignalType:
     patterns: List[re.Pattern] = field(default_factory=list, repr=False)
     feed_keywords: List[str] = field(default_factory=list)
     feed_patterns: List[re.Pattern] = field(default_factory=list, repr=False)
+    repo_keywords: List[str] = field(default_factory=list)
+    repo_patterns: List[re.Pattern] = field(default_factory=list, repr=False)
 
 
 @dataclass
@@ -61,6 +63,11 @@ class Config:
     def feed_signals(self) -> List[SignalType]:
         """Signal types matched against blog and changelog post titles, in config order."""
         return [s for s in self.signals.values() if s.feed_keywords]
+
+    @property
+    def repo_signals(self) -> List[SignalType]:
+        """Signal types matched against new public GitHub repositories, in config order."""
+        return [s for s in self.signals.values() if s.repo_keywords]
 
     def today(self) -> date:
         return self.as_of or date.today()
@@ -100,10 +107,11 @@ def parse(data: dict, path: Optional[Path] = None) -> Config:
             raise ConfigError(f"signal type '{t}' is listed twice")
         kws = [str(k).strip().lower() for k in s.get("keywords", []) if str(k).strip()]
         fkws = [str(k).strip().lower() for k in s.get("feed_keywords", []) if str(k).strip()]
+        rkws = [str(k).strip().lower() for k in s.get("repo_keywords", []) if str(k).strip()]
         st = SignalType(t, str(s.get("label", t)), _num(_get(s, "weight"), f"{name}.weight"),
                         _num(_get(s, "half_life_days"), f"{name}.half_life_days"),
                         int(_num(_get(s, "max_age_days"), f"{name}.max_age_days")), kws, [word_pattern(k) for k in kws],
-                        fkws, [word_pattern(k) for k in fkws])
+                        fkws, [word_pattern(k) for k in fkws], rkws, [word_pattern(k) for k in rkws])
         if st.half_life_days <= 0:
             raise ConfigError(f"{name}.half_life_days must be above 0")
         signals[t] = st

@@ -5,12 +5,12 @@ rank,account,domain,bucket,priority,fit,timing,top_signal,top_evidence,evidence_
 4,Atlas Remit,atlasremit.example,Act now,72,85,54,Hiring a data leader,Hiring: Head of Analytics,https://example.com/demo/atlasremit/jobs/1,11,2,Reach out this week
 5,Quarry Retail Group,quarryretail.example,Act now,72,91,43,Hiring data engineers,Hiring: Analytics Engineer,https://example.com/demo/quarryretail/jobs/1,12,2,Reach out this week
 6,Harbourline Logistics,harbourline.example,Act now,69,78,55,Hiring data engineers,"Hiring: Senior Data Engineer, Real-time Pipelines",https://example.com/demo/harbourline/jobs/1,9,3,Reach out this week
-7,Sable Systems,sable.example,Watch,65,88,30,New data or engineering leader,Blog post: Sable Systems appoints a new VP of Engineering,https://example.com/demo/sable/posts/1,12,1,"Good fit, no trigger yet: wait for one"
-8,Tessellate Games,tessellate.example,Watch,63,80,37,Hiring data engineers,"Hiring: Data Engineer, Player Telemetry",https://example.com/demo/tessellategames/jobs/1,17,2,"Good fit, no trigger yet: wait for one"
+7,Tessellate Games,tessellate.example,Act now,68,80,50,Hiring data engineers,"Hiring: Data Engineer, Player Telemetry",https://example.com/demo/tessellategames/jobs/1,17,3,Reach out this week
+8,Sable Systems,sable.example,Watch,65,88,30,New data or engineering leader,Blog post: Sable Systems appoints a new VP of Engineering,https://example.com/demo/sable/posts/1,12,1,"Good fit, no trigger yet: wait for one"
 9,Fernvale Insurance,fernvale.example,Watch,60,83,26,New data or engineering leader,Appointed a new Chief Data Officer,https://example.com/demo/evidence/2,27,1,"Good fit, no trigger yet: wait for one"
 10,Brightwire Telecom,brightwire.example,Watch,53,80,12,Hiring a data leader,Hiring: Director of Data Engineering,https://example.com/demo/brightwire/jobs/1,78,1,"Good fit, no trigger yet: wait for one"
 11,Saffron Ledger,saffronledger.example,Watch,52,80,9,Scaling platform or cloud,Hiring: Platform Engineer,https://example.com/demo/saffronledger/jobs/1,22,1,"Good fit, no trigger yet: wait for one"
-12,Ember Games,embergames.example,Watch,45,75,0,,,,,0,"Good fit, no trigger yet: wait for one"
+12,Ember Games,embergames.example,Watch,49,75,11,New public repo using a fit technology,New public repo: bq-event-schemas (bigquery),https://example.com/demo/github/embergames/bq-event-schemas,19,1,"Good fit, no trigger yet: wait for one"
 13,Corvid Security,corvid.example,Watch,43,71,0,,,,,0,"Good fit, no trigger yet: wait for one"
 14,Glasshouse Analytics,glasshouse.example,Opportunistic,60,62,57,Hiring data engineers,Hiring: Senior Analytics Engineer,https://example.com/demo/glasshouse/jobs/1,5,3,"Something is happening, but the fit is weaker"
 15,Monsoon Mobility,monsoon.example,Opportunistic,56,65,42,Hiring data engineers,"Hiring: Staff Data Engineer, Streaming",https://example.com/demo/monsoonmobility/jobs/1,3,2,"Something is happening, but the fit is weaker"

@@ -10,12 +10,12 @@
 | 4 | Atlas Remit | Act now | 72 | 85 | 54 | [Hiring: Head of Analytics, 11 days ago (+1 more)](https://example.com/demo/atlasremit/jobs/1) |
 | 5 | Quarry Retail Group | Act now | 72 | 91 | 43 | [Hiring: Analytics Engineer, 12 days ago (+1 more)](https://example.com/demo/quarryretail/jobs/1) |
 | 6 | Harbourline Logistics | Act now | 69 | 78 | 55 | [Hiring: Senior Data Engineer, Real-time Pipelines, 9 days ago (+2 more)](https://example.com/demo/harbourline/jobs/1) |
-| 7 | Sable Systems | Watch | 65 | 88 | 30 | [Blog post: Sable Systems appoints a new VP of Engineering, 12 days ago](https://example.com/demo/sable/posts/1) |
-| 8 | Tessellate Games | Watch | 63 | 80 | 37 | [Hiring: Data Engineer, Player Telemetry, 17 days ago (+1 more)](https://example.com/demo/tessellategames/jobs/1) |
+| 7 | Tessellate Games | Act now | 68 | 80 | 50 | [Hiring: Data Engineer, Player Telemetry, 17 days ago (+2 more)](https://example.com/demo/tessellategames/jobs/1) |
+| 8 | Sable Systems | Watch | 65 | 88 | 30 | [Blog post: Sable Systems appoints a new VP of Engineering, 12 days ago](https://example.com/demo/sable/posts/1) |
 | 9 | Fernvale Insurance | Watch | 60 | 83 | 26 | [Appointed a new Chief Data Officer, 27 days ago](https://example.com/demo/evidence/2) |
 | 10 | Brightwire Telecom | Watch | 53 | 80 | 12 | [Hiring: Director of Data Engineering, 78 days ago](https://example.com/demo/brightwire/jobs/1) |
 | 11 | Saffron Ledger | Watch | 52 | 80 | 9 | [Hiring: Platform Engineer, 22 days ago](https://example.com/demo/saffronledger/jobs/1) |
-| 12 | Ember Games | Watch | 45 | 75 | 0 | No recent signals |
+| 12 | Ember Games | Watch | 49 | 75 | 11 | [New public repo: bq-event-schemas (bigquery), 19 days ago](https://example.com/demo/github/embergames/bq-event-schemas) |
 | 13 | Corvid Security | Watch | 43 | 71 | 0 | No recent signals |
 | 14 | Glasshouse Analytics | Opportunistic | 60 | 62 | 57 | [Hiring: Senior Analytics Engineer, 5 days ago (+2 more)](https://example.com/demo/glasshouse/jobs/1) |
 | 15 | Monsoon Mobility | Opportunistic | 56 | 65 | 42 | [Hiring: Staff Data Engineer, Streaming, 3 days ago (+1 more)](https://example.com/demo/monsoonmobility/jobs/1) |

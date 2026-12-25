@@ -160,6 +160,23 @@ FEEDS = {
     ],
 }
 
+# Public GitHub organisations: domain key -> (org, [(repo name, created, description, language, topics, fork)])
+GITHUB = {
+    "tessellate": ("tessellate-games", [
+        ("telemetry-sink", "2026-12-09", "Ship gameplay events from Spark jobs into ClickHouse for live dashboards", "Go",
+         ["clickhouse", "spark", "telemetry"], False),
+        ("ui-toolkit", "2026-12-18", "Our fork of an open-source UI toolkit", "C#", [], True),
+        ("level-editor", "2026-06-02", "Tools for building levels", "C#", ["gamedev"], False),
+    ]),
+    "embergames": ("embergames", [
+        ("bq-event-schemas", "2026-12-03", "Shared event schemas for our BigQuery pipeline", "Python", ["bigquery", "analytics"], False),
+        ("discord-bot", "2026-11-20", "The bot that runs our community server", "JavaScript", [], False),
+    ]),
+    "corvid": ("corvid-security", [
+        ("detection-rules", "2026-12-11", "Open detection rules for our threat platform", "YARA", ["security"], False),
+    ]),
+}
+
 # account, type, claim, published, confidence, snippet
 EVIDENCE = [
     ("Quarry Retail Group", "launch.product", "Launched same-day delivery in 12 cities", "2026-12-08", "confirmed", "Newsroom"),
@@ -211,6 +228,13 @@ def feed_xml(fmt: str, site: str, posts) -> str:
     return f'<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel><title>{site}</title>\n{items}</channel></rss>\n'
 
 
+def github_json(org: str, repos):
+    """The fields whynow reads from GitHub's /orgs/<org>/repos answer, in the same shape."""
+    return [{"name": name, "full_name": f"{org}/{name}", "html_url": f"https://example.com/demo/github/{org}/{name}",
+             "description": desc, "fork": fork, "archived": False, "language": lang, "topics": topics,
+             "created_at": ts(day), "pushed_at": ts(day)} for name, day, desc, lang, topics, fork in repos]
+
+
 def feed_url(domain: str, field: str) -> str:
     return f"https://{domain}/{'blog/feed.xml' if field == 'blog_rss' else 'changelog/rss.xml'}"
 
@@ -221,7 +245,8 @@ def main():
         old.unlink()
     with (DEMO / "accounts.csv").open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["name", "domain", "industry", "employees", "region", "tech", "careers_url", "blog_rss", "changelog_rss"])
+        w.writerow(["name", "domain", "industry", "employees", "region", "tech", "careers_url", "blog_rss", "changelog_rss",
+                    "github_org"])
         for name, domain, ind, emp, region, tech, board, token in ACCOUNTS:
             careers = {"greenhouse": f"https://boards.greenhouse.io/{token}", "lever": f"https://jobs.lever.co/{token}",
                        "ashby": f"https://jobs.ashbyhq.com/{token}"}.get(board, "")
@@ -229,7 +254,12 @@ def main():
             feeds = {field: feed_url(domain, field) for field, _, _ in FEEDS.get(key, [])}
             for field, fmt, posts in FEEDS.get(key, []):
                 feed_cache_path(DEMO / "cache", feeds[field]).write_text(feed_xml(fmt, key, posts), encoding="utf-8")
-            w.writerow([name, domain, ind, emp, region, tech, careers, feeds.get("blog_rss", ""), feeds.get("changelog_rss", "")])
+            org, repos = GITHUB.get(key, ("", []))
+            if org:
+                (DEMO / "cache" / f"github_{org}.json").write_text(json.dumps(github_json(org, repos), indent=1) + "\n",
+                                                                   encoding="utf-8")
+            w.writerow([name, domain, ind, emp, region, tech, careers, feeds.get("blog_rss", ""), feeds.get("changelog_rss", ""),
+                        org])
             if board:
                 path = DEMO / "cache" / f"{board}_{token}.json"
                 path.write_text(json.dumps(board_json(board, token, JOBS[token]), indent=1) + "\n", encoding="utf-8")
@@ -246,7 +276,8 @@ def main():
     cfg = cfg.replace('as_of = ""', f'as_of = "{AS_OF}"')
     (DEMO / "whynow.toml").write_text("# Demo config for a fictional seller.\n" + cfg, encoding="utf-8")
     print(f"Wrote {len(ACCOUNTS)} accounts, {sum(1 for a in ACCOUNTS if a[6])} job boards, "
-          f"{sum(len(v) for v in FEEDS.values())} feeds, {len(EVIDENCE)} evidence rows to {DEMO}")
+          f"{sum(len(v) for v in FEEDS.values())} feeds, {len(GITHUB)} GitHub organisations, "
+          f"{len(EVIDENCE)} evidence rows to {DEMO}")
 
 
 if __name__ == "__main__":

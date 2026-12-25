@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 from .models import Account
+from .sources.github import clean_org
 
 ALIASES = {
     "name": ["name", "account", "account_name", "company", "company_name", "organization"],
@@ -19,7 +20,7 @@ ALIASES = {
     "careers_url": ["careers_url", "careers", "jobs_url", "job_board_url"],
     "blog_rss": ["blog_rss", "blog_feed", "blog"],
     "changelog_rss": ["changelog_rss", "changelog_feed", "changelog", "newsroom_rss"],
-    "github_org": ["github_org", "github"],
+    "github_org": ["github_org", "github", "github_url", "github_organisation", "github_organization"],
     "notes": ["notes", "note", "comments"],
 }
 
@@ -114,10 +115,14 @@ def read_accounts(path) -> Tuple[List[Account], List[str]]:
             if not board:
                 warnings.append(f"row {line}: careers URL for '{name}' is not a Greenhouse, Lever or Ashby board")
 
+        github = clean_org(get("github_org"))
+        if get("github_org") and not github:
+            warnings.append(f"row {line}: '{get('github_org')}' is not a GitHub organisation name or URL, skipped")
+
         accounts.append(Account(
             id=acc_id, name=name, domain=clean_domain(get("domain")), industry=get("industry"),
             employees=employees, region=get("region"),
             tech=[t.strip().lower() for t in re.split(r"[;|,]", get("tech")) if t.strip()],
             job_board=board, job_board_token=token, blog_rss=get("blog_rss"), changelog_rss=get("changelog_rss"),
-            github_org=get("github_org"), notes=get("notes")))
+            github_org=github, notes=get("notes")))
     return accounts, warnings
